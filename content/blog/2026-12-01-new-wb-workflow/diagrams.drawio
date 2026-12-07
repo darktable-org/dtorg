@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Seite-1" id="7EX_WhIVt-LbxejOhjTd">
-    <mxGraphModel dx="1143" dy="798" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1987" dy="1388" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -19,7 +19,7 @@
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-33" edge="1" parent="1" source="FJEg6rK_vQ6GFOY8atzI-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fontFamily=Helvetica;fontSize=16;" target="FJEg6rK_vQ6GFOY8atzI-6" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="FJEg6rK_vQ6GFOY8atzI-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;demosaic &amp;amp; highl. reconstruction&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;div&gt;&lt;font&gt;work best when&amp;nbsp;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font&gt;greys are gray&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="FJEg6rK_vQ6GFOY8atzI-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;demosaic &amp;amp; highl. reconstruction&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;div&gt;&lt;font&gt;work best when&amp;nbsp;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font&gt;grays are gray&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="120" width="160" x="342" y="40" as="geometry" />
         </mxCell>
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-16" edge="1" parent="1" source="FJEg6rK_vQ6GFOY8atzI-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fontFamily=Helvetica;fontSize=16;" target="FJEg6rK_vQ6GFOY8atzI-15" value="">
@@ -52,7 +52,7 @@
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-82" edge="1" parent="1" source="FJEg6rK_vQ6GFOY8atzI-83" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fontFamily=Helvetica;fontSize=16;" target="FJEg6rK_vQ6GFOY8atzI-85" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="FJEg6rK_vQ6GFOY8atzI-83" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;demosaic &amp;amp; highl. reconstruction&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(0, 153, 0);&quot;&gt;get: grey greys&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="FJEg6rK_vQ6GFOY8atzI-83" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;demosaic &amp;amp; highl. reconstruction&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(0, 153, 0);&quot;&gt;get: gray grays&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="120" width="160" x="342" y="200" as="geometry" />
         </mxCell>
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-84" edge="1" parent="1" source="FJEg6rK_vQ6GFOY8atzI-85" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fontFamily=Helvetica;fontSize=16;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FJEg6rK_vQ6GFOY8atzI-88" value="">
@@ -60,7 +60,7 @@
             <mxPoint x="734" y="259.5" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="FJEg6rK_vQ6GFOY8atzI-85" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;input color profile&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(153, 0, 0);&quot;&gt;gets:&amp;nbsp;&lt;span style=&quot;background-color: transparent;&quot;&gt;tinted greys&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="FJEg6rK_vQ6GFOY8atzI-85" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;input color profile&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(153, 0, 0);&quot;&gt;gets:&amp;nbsp;&lt;span style=&quot;background-color: transparent;&quot;&gt;tinted grays&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="120" width="180" x="528" y="200" as="geometry" />
         </mxCell>
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-88" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;verticalAlign=middle;rounded=1;roundedPerimeter=1;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;following&amp;nbsp;&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;font&gt;modules&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" vertex="1">
@@ -81,7 +81,7 @@
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-111" edge="1" parent="1" source="FJEg6rK_vQ6GFOY8atzI-112" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fontFamily=Helvetica;fontSize=16;" target="FJEg6rK_vQ6GFOY8atzI-114" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="FJEg6rK_vQ6GFOY8atzI-112" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;demosaic &amp;amp; highl. reconstruction&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(153, 0, 0);&quot;&gt;get: potentially&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(153, 0, 0);&quot;&gt;tinted greys&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="FJEg6rK_vQ6GFOY8atzI-112" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;demosaic &amp;amp; highl. reconstruction&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(153, 0, 0);&quot;&gt;get: potentially&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(153, 0, 0);&quot;&gt;tinted grays&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="120" width="160" x="342" y="370" as="geometry" />
         </mxCell>
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-113" edge="1" parent="1" source="FJEg6rK_vQ6GFOY8atzI-114" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fontFamily=Helvetica;fontSize=16;" target="FJEg6rK_vQ6GFOY8atzI-117" value="">
@@ -122,7 +122,7 @@
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-165" edge="1" parent="1" source="FJEg6rK_vQ6GFOY8atzI-123" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="FJEg6rK_vQ6GFOY8atzI-129">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="FJEg6rK_vQ6GFOY8atzI-123" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;demosaic &amp;amp; highl. reconstruction&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(0, 153, 0);&quot;&gt;get: grey greys&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="FJEg6rK_vQ6GFOY8atzI-123" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;demosaic &amp;amp; highl. reconstruction&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(0, 153, 0);&quot;&gt;get: gray grays&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="120" width="160" x="342" y="530" as="geometry" />
         </mxCell>
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-124" edge="1" parent="1" source="FJEg6rK_vQ6GFOY8atzI-125" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fontFamily=Helvetica;fontSize=16;" target="FJEg6rK_vQ6GFOY8atzI-128" value="">
@@ -169,7 +169,7 @@
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-137" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;white balance&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;color: rgb(153, 0, 153);&quot;&gt;set by user&lt;/font&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="120" width="140" x="176" y="929" as="geometry" />
         </mxCell>
-        <mxCell id="FJEg6rK_vQ6GFOY8atzI-139" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;demosaic &amp;amp; highl. reconstruction&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(0, 153, 0);&quot;&gt;get: grey greys&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="FJEg6rK_vQ6GFOY8atzI-139" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Helvetica;verticalAlign=middle;align=center;arcSize=12;fontSize=16;fontColor=default;fillColor=#eeeeee;strokeColor=none;" value="&lt;b&gt;&lt;font&gt;demosaic &amp;amp; highl. reconstruction&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(0, 153, 0);&quot;&gt;get: gray grays&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="120" width="160" x="342" y="929" as="geometry" />
         </mxCell>
         <mxCell id="FJEg6rK_vQ6GFOY8atzI-140" edge="1" parent="1" source="FJEg6rK_vQ6GFOY8atzI-141" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fontFamily=Helvetica;fontSize=16;" target="FJEg6rK_vQ6GFOY8atzI-144" value="">

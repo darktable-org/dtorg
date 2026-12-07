@@ -44,7 +44,7 @@ _White balance_ and _color calibration_ can each be set to a different illuminan
 
 In darktable's youth, the _white balance_ module was the whole story. You set it (or trust the camera's measurement baked into the Exif data) to scale the raw red, green and blue channels so that a gray in your scene reads as R=G=B. 
 
-But it is also a crude tool. Making the *whites* neutral is only part of adapting an image to its light: real light changes *every* color in a scene, not just the grays. Scaling raw channels doesn't account for that, so [saturated colors can drift](https://discuss.pixls.us/t/color-calibration-for-any-white-balance-pr-merged/61958/150). 
+This approach does the job and the _white balance_ module offers the familiar temperature/tint controls you may know from other programs. But it also comes with some tradeoffs: Making the *whites* neutral is only part of adapting an image to its light: real light changes *every* color in a scene in their own way, not just the grays. Scaling raw channels doesn't account for that, so [saturated colors can drift](https://discuss.pixls.us/t/color-calibration-for-any-white-balance-pr-merged/61958/150). 
 
 Also it assumes the lighting's colors lie in a specific range (the Planckian locus), which is limiting (more on this in this [post](https://discuss.pixls.us/t/introducing-color-calibration-module-formerly-known-as-channel-mixer-rgb/21227)). 
 
@@ -78,21 +78,13 @@ But many users still don't get what they might want: white balancing in a module
 
 The new workflow introduced in 5.8 allows for setting the white balance in the module _white balance_ using temperature/tint sliders, ensuring scene grays are neutral for _highlight reconstruction_ and _demosaic_, making _input color profile_ happy by swapping in the camera reference (D65) multipliers. The final, perceptually accurate white balancing is then applied in _color calibration_, remote-controlled from the sliders in _white balance_.
 
-The two changes behind that:
+This looks far more complex then using the workflow is in practice: **You can now simply set your white balance in the module called _white balance_, with the temperature and tint sliders you might be used to from other tools, while still having _color calibration_ doing the more robust color transformations.**
 
-* The previously hidden late correction (undoing _white balance_'s corrections just before _input color profile_) becomes a visible checkbox with _prepare data for color calibration_.
+This is possible because _white balance_ and _color calibration_ have learned to work together: _color calibration_ gains a new illuminant setting _from the white balance module_, which allows white balance to tell color calibration what to do.
 
-* _color calibration_ gains an illuminant setting _from the white balance module_, to set its illuminant according to what is set in _white balance_.
-
-Together, those two changes keep _white balance_ and _color calibration_ in sync. Every module gets what it wants. 
-
-**And you white balance in the module actually called _white balance_, with the temperature and tint sliders you might be used to from other tools.**
+There is also a new checkbox _prepare data for color calibration_. This is necessary for some special cases and workflows. You will want to leave this on for most cases. 
 
 Advanced edits with masking for mixed lighting will still work by using multiple instances of _color calibration_ (if you want, driving the first instance through the white balance module). Existing edits are left as they were; the previous workflows aren't broken by this change. 
-
-### The new checkbox: _prepare data for color calibration_
-
-To use _white balance_ only and disable _color calibration_, uncheck this box. 
 
 ## How to white balance?
 
@@ -106,6 +98,6 @@ All this technical background can be daunting. Don't let it put you off: **use t
 - **Weird light? Use _color calibration_.** Set it to *custom* and dial in a color via its hue and chroma to correct against. Strongly colored or non-daylight sources (deep shade, sodium street lamps, colored LED lighting) fall outside what the temperature/tint approach can reach. Note: Setting _color calibration_ to anything but "from white balance module" will disable the temperature/tint controls in the white balance module. 
 - **Mixed light? Use masked instances of _color calibration_.** When a single white balance can't cover the whole frame (daylight through a window and a warm lamp in the same room) use multiple masked _color calibration_ instances.
 
-The dogmatic approach is to white balance *as if* the scene were lit by a neutral white light first (turning physical grays, gray), and apply any creative coloring afterwards (say, warming the highlights of a sunset in, e.g., _color balance rgb_). But even that isn't strictly necessary: you can absolutely use white balance to color your edit however you like, just know that you'll pay some price in color accuracy with this.
+The technically correct approach is to white balance *as if* the scene were lit by a neutral white light first (turning physical grays, gray), and apply any creative coloring afterwards (say, warming the highlights of a sunset in _color balance rgb_). But even that isn't strictly necessary: you can absolutely use white balance to color your edit however you like, just know that you'll pay some price in color accuracy with this.
 
-And if you already have a way that works for you — _white balance_ only, or _color calibration_ with hue and chroma — keep it. Nothing here forces a change.
+**And if you already have a way that works for you — _white balance_ only, or _color calibration_ with _hue_ and _chroma_ — keep it. Nothing here forces a change.**

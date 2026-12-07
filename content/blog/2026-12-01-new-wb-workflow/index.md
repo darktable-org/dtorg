@@ -29,8 +29,8 @@ White balancing is the bridge between what the sensor measured and what you perc
 
 To understand the setup, it helps to know what each module along the raw pipeline (up to color calibration) actually needs.
 
-![What each module wants](01-modules.png)
-*Each module and the kind of data it likes.*
+![Overview of involved modules](01-modules.svg)
+*Overview of involved modules.*
 
 - _White balance_ scales the raw sensor readings, before _demosaic_, in the camera's own color space, so that a grey surface under the scene's light comes out as R=G=B (an untinted grey).
 - _Highlight reconstruction_ and _demosaic_ work best when neutral surfaces are already neutral: they rebuild clipped highlights and interpolate the color filter array assuming balanced channels. Tinted neutrals throw them off and can leave you with tinted highlights.
@@ -39,10 +39,9 @@ To understand the setup, it helps to know what each module along the raw pipelin
 
 _White balance_ and _color calibration_ can each be set to a different illuminant. When they are, something that's neutral after _white balance_ comes out tinted after _color calibration_.
 
-![How the workflows compare](02-matrix.png)
-*How each workflow treats the pipeline, module by module. Each row is one era — the sections below walk through them.*
-
 ## Ancient history: _white balance_ did all the work
+
+![Ancient history: white balance only](02-wb-only.svg)
 
 In darktable's youth, the _white balance_ module was the whole story. You set it (or trust the camera's measurement baked into the Exif data) to scale the raw red, green and blue channels so that a grey in your scene reads as R=G=B. 
 
@@ -52,15 +51,19 @@ Also it assumes the lighting's colors lie in a specific range (the Planckian loc
 
 ## _color calibration_ enters the stage
 
-In December 2020, darktable 3.4 introduced _color calibration_: Its idea: instead of only neutralizing the whites, *its idea: instead of only neutralizing the whites, predict how the whole scene would look under a different light*, using proper models of human color perception. That is a far more accurate approach compared to classic white balance. 
+![color calibration enters the stage](03-cc-enters.svg)
+
+In December 2020, darktable 3.4 introduced _color calibration_: Its idea: instead of only neutralizing the whites, predict how the whole scene would look under a different light*, using proper models of human color perception. That is a far more accurate approach compared to classic white balance. 
 
 Having two modules that both work on balancing the colors creates one problem: they must not both correct at once, or you double-correct. The workflow that shipped with _color calibration_ solved this by pinning the _white balance_ module to a fixed camera reference (D65) — a crude pre-demosaic white balance — and letting _color calibration_ do the real work.
 
 This keeps the _input color profile_ happy: its matrix gets exactly the D65-referenced data it expects. But it comes at a cost: Because _white balance_ is no longer balancing for the *scene*, _highlight reconstruction_ and _demosaic_ don't get scene-neutral data they need to properly perform. In effect this can lead to highlights ending up with a tint they shouldn't have.
 
-And there's the issue of user expectations: People expect to balance their whites in a module called _white balance_ — but this workflow asks them to do it in _color calibration_! And _color calibration_ doesn't offer the temperature/tint sliders they may know from other programs. It offers temperature control when it deems it appropriate (falling back to hue/chroma if not) and omits the tint slider altogether. This is for good reasons, as [its author considers the classic tint control flawed](https://discuss.pixls.us/t/introducing-color-calibration-module-formerly-known-as-channel-mixer-rgb/21227). But this whole setup has confused users ever since.
+**And there's the issue of user expectations**: People expect to balance their whites in a module called _white balance_ — but this workflow asks them to do it in _color calibration_! And _color calibration_ doesn't offer the temperature/tint sliders they may know from other programs. It offers temperature control when it deems it appropriate (falling back to hue/chroma if not) and omits the tint slider altogether. This is for good reasons, as [its author considers the classic tint control flawed](https://discuss.pixls.us/t/introducing-color-calibration-module-formerly-known-as-channel-mixer-rgb/21227). But this whole setup has confused users ever since.
 
 ## Keeping the pipeline happy: "as shot to reference"
+
+![Keeping the pipeline happy: as shot to reference](04-pipeline-happy.svg)
 
 To get the best of both worlds (scene-neutral data for the early modules *and* D65 reference data for the _input color profile_'s matrix) darktable gained a mode called **as shot to reference**.
 
@@ -70,7 +73,10 @@ Every early module finally gets what it wants.
 
 But many users still don't get what they might want: white-balancing in a module called _white balance_, using the familiar temperature/tint controls. 
 
-## Making users happy: white balancing in _white balance_
+## New workflow: white balancing in _white balance_
+
+![new workflow](05-new-workflow.svg)
+
 
 The new workflow introduced in 5.8 allows for setting the white balance in the module _white balance_ using temp/tint sliders, ensuring scene greys are neutral for _highlight reconstruction_ and _demosaic_, making _input color profile_ happy by swapping in the camera reference (D65) multipliers and the final, perceptually accurate, white-balancing is applied in _color calibration_, remote controlled from the sliders in _white balance_.
 

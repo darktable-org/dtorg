@@ -90,7 +90,7 @@ Together, those two changes keep _white balance_ and _color calibration_ in sync
 
 **And you white balance in the module actually called _white balance_, with the temperature and tint sliders you might be used to from other tools.**
 
-Advances edits with masking for mixed lighting will still work by using multiple instances of _color calibration_ (if you want, driving the first instance through the white balance module). Existing edits will be left the way they were, the previous workflows are not broken by this change. 
+Advanced edits with masking for mixed lighting will still work by using multiple instances of _color calibration_ (if you want, driving the first instance through the white balance module). Existing edits will be left the way they were, the previous workflows are not broken by this change. 
 
 ### The new checkbox: _prepare data for color calibration_
 

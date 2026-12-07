@@ -82,6 +82,8 @@ This looks far more complex then using the workflow is in practice: **You can no
 
 This is possible because _white balance_ and _color calibration_ have learned to work together: _color calibration_ gains a new illuminant setting _from the white balance module_, which allows white balance to tell color calibration what to do.
 
+An added benefit compared to the previous workflow is that you can control the white balance in the early part of the pipeline, too, instead of relying on the cameras measurment, that was used between white balance and input color profile with the approach "as shot to reference".
+
 There is also a new checkbox _prepare data for color calibration_. This is necessary for some special cases and workflows. You will want to leave this on for most cases. 
 
 Advanced edits with masking for mixed lighting will still work by using multiple instances of _color calibration_ (if you want, driving the first instance through the white balance module). Existing edits are left as they were; the previous workflows aren't broken by this change. 

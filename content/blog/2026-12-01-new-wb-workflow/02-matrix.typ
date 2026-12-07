@@ -75,7 +75,7 @@
   cell("happy", "neutral neutrals"),
   cell("happy", "balanced channels"),
   cell("happy", "hidden late correction → D65"),
-  cell("happy", [“as shot”, follows white balance]),
+  cell("happy", [“as shot in camera”, same as white balance’s “as shot”]),
   result("neutral, but the correction is hidden and you still balance in color calibration"),
 
   wf("new workflow"),

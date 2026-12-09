@@ -55,7 +55,7 @@
             <ol id="static_comments_list" start="1">
               {{ $page := . }}
               {{ with .Params.wordpress_id }}
-                {{ range (index $page.Site.Data.comments (string .)) }}
+                {{ range (index hugo.Data.comments (string .)) }}
                   <li class="static_comment" id="comment-{{ .id }}">
                     <div>
                       <span class="static_comment_author">

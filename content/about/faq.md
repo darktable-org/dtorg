@@ -164,7 +164,7 @@ To start darktable from terminal use: `flatpak run org.darktable.Darktable`
 You can also invoke options like: `flatpak run org.darktable.Darktable -d perf`
 
 ### <a name="faq-flatpak-ai"></a>Does the Flatpak support darktables AI features?<a href="#faq-flatpak-ai" class="anchor" title="Link to this FAQ entry">¶</a>
-No, as of September 2026 the Flatpak release of darktable doesn't include AI features. 
+Yas, as of November 2026 the Flatpak release of darktable does include darktables AI features. 
 
 ## <a name="faq-windows"></a>Windows<a href="#faq-windows" class="anchor" title="Link to this FAQ section">¶</a>
 

@@ -72,7 +72,7 @@ The [OBS](https://build.opensuse.org/) allows packagers to provide packages for 
 
 ### Universal Package Formats
 
-* [Flatpak](https://www.flathub.org/apps/details/org.darktable.Darktable) (Note: Does not include darktable's AI features)
+* [Flatpak](https://www.flathub.org/apps/details/org.darktable.Darktable)
 
 <h1 id='macos'>macOS</h1>
 

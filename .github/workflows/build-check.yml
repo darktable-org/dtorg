@@ -1,0 +1,42 @@
+# Build check using the deployment-image
+#
+# www.darktable.org is built and deployed on the darktable server inside
+# registry.opensuse.org/home/darix/apps/containers/hugo:latest.
+
+name: build check
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  schedule:
+    # weekly, to notice when the deployment image ships a new Hugo version
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: running deployment image
+    runs-on: ubuntu-latest
+    container:
+      image: registry.opensuse.org/home/darix/apps/containers/hugo:latest
+      # the image runs as user "hugo"; GitHub container jobs need root
+      options: --user root
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # full history, enableGitInfo needs it for .Lastmod
+          fetch-depth: 0
+
+      - name: Mark workspace as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Hugo version
+        run: hugo version
+
+      - name: Build
+        run: hugo --minify

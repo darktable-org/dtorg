@@ -1,6 +1,6 @@
 ---
 Title: install
-Date: 2026-08-27T00:01:00-00:00
+Date: 2026-12-21T00:01:00-00:00
 author: smn
 wordpress_id: 118
 lede: lede-install.jpg
@@ -13,23 +13,23 @@ menu: ["main", "footer"]
 <div style="text-align: center;">
   <h2>Source</h2>
   <p>
-  <a href="https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2.tar.xz">darktable-5.6.2.tar.xz</a>
+  <a href="https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0.tar.xz">darktable-5.8.0.tar.xz</a>
   </p>
 </div>
 <div style="text-align: center;">
   <h2>AppImage</h2>
-  <p><a href='https://github.com/darktable-org/darktable/releases/download/release-5.6.2/Darktable-5.6.2-x86_64.AppImage' title='GNU/Linux AppImage'>Darktable-5.6.2-x86_64.AppImage</a></p>
-  <p><a href='https://github.com/darktable-org/darktable/releases/download/release-5.6.2/Darktable-5.6.2-aarch64.AppImage' title='GNU/Linux AppImage on ARM'>Darktable-5.6.2-aarch64.AppImage</a></p>
+  <p><a href='https://github.com/darktable-org/darktable/releases/download/release-5.8.0/Darktable-5.8.0-x86_64.AppImage' title='GNU/Linux AppImage'>Darktable-5.8.0-x86_64.AppImage</a></p>
+  <p><a href='https://github.com/darktable-org/darktable/releases/download/release-5.8.0/Darktable-5.8.0-aarch64.AppImage' title='GNU/Linux AppImage on ARM'>Darktable-5.8.0-aarch64.AppImage</a></p>
 </div>
 <div style="text-align: center;">
   <h2>Windows</h2>
-  <p><a href='https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-win64.exe' title='Microsoft Windows'>darktable-5.6.2-win64.exe</a></p>
-  <p><a href='https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-woa64.exe' title='Microsoft Windows on ARM'>darktable-5.6.2-woa64.exe</a></p>
+  <p><a href='https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0-win64.exe' title='Microsoft Windows'>darktable-5.8.0-win64.exe</a></p>
+  <p><a href='https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0-woa64.exe' title='Microsoft Windows on ARM'>darktable-5.8.0-woa64.exe</a></p>
   <p><a href="/about/faq/#faq-windows-smart-screen" class="attention">known issues</a></p>
 </div>
 <div style="text-align: center;">
   <h2>macOS</h2>
-  <p><a href='https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-arm64.dmg' title='macOS 14.0 on Apple silicon'>darktable-5.6.2-arm64.dmg</a></p>
+  <p><a href='https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0-arm64.dmg' title='macOS 14.0 on Apple silicon'>darktable-5.8.0-arm64.dmg</a></p>
   <p><a href="#macos" class="attention">installation notes</a></p>
 </div>
 </div>
@@ -76,7 +76,7 @@ The [OBS](https://build.opensuse.org/) allows packagers to provide packages for 
 
 <h1 id='macos'>macOS</h1>
 
-These bundles support macOS versions starting with 13.5 (Ventura). 
+These bundles support macOS versions starting with 13.5 (Ventura).
 
 Currently there are no official releases for [Intel Macs](https://www.darktable.org/about/faq/#faq-mac-intel).
 

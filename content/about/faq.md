@@ -110,7 +110,7 @@ There is only one way, and that is "darktable". All lower case, in one word, exc
 For issues/bugs, please use [GitHub Issues](https://github.com/darktable-org/darktable/issues). For more general help and discussion there's the [discuss.pixls.us](https://discuss.pixls.us/) forum. For fast discussions and short questions it's best to visit us in one of the IRC or Matrix channels, which are listed on the [contact page](/contact/).
 
 ### <a name="faq-multiple-computers"></a>How can I use darktable on multiple computers?<a href="#faq-multiple-computers" class="anchor" title="Link to this FAQ entry">¶</a>
-There is no built-in support for sharing darktables database and settings across multiple computers. Some possible setups on how to use darktable on multiple computers are available in the [manual](https://docs.darktable.org/usermanual/stable/en/special-topics/multiple-computers/).
+There is no built-in support for sharing darktable's database and settings across multiple computers. Some possible setups on how to use darktable on multiple computers are available in the [manual](https://docs.darktable.org/usermanual/stable/en/special-topics/multiple-computers/).
 
 ### <a name="faq-deprecated-module"></a>My favourite module has been removed from darktable. What happened and can I get it back?<a href="#faq-deprecated-module" class="anchor" title="Link to this FAQ entry">¶</a>
 Occasionally an old module may be deprecated and become unavailable for new edits. However, this only happens if there are quality or technical issues with that module and a suitable replacement is available.
@@ -163,8 +163,8 @@ To start darktable from terminal use: `flatpak run org.darktable.Darktable`
 
 You can also invoke options like: `flatpak run org.darktable.Darktable -d perf`
 
-### <a name="faq-flatpak-ai"></a>Does the Flatpak support darktables AI features?<a href="#faq-flatpak-ai" class="anchor" title="Link to this FAQ entry">¶</a>
-Yas, as of November 2026 the Flatpak release of darktable does include darktables AI features. 
+### <a name="faq-flatpak-ai"></a>Does the Flatpak support darktable's AI features?<a href="#faq-flatpak-ai" class="anchor" title="Link to this FAQ entry">¶</a>
+Yas, as of November 2026 the Flatpak release of darktable does include darktable's AI features. 
 
 ## <a name="faq-windows"></a>Windows<a href="#faq-windows" class="anchor" title="Link to this FAQ section">¶</a>
 
@@ -199,7 +199,7 @@ The Windows port of darktable fully supports OpenCL with all the performance ben
 * You can always run an OpenCL test by launching `%ProgramFiles%\darktable\bin\darktable-cltest.exe` from a command line window, this will give you detailed information on your current OpenCL status.
 
 ### <a name="faq-windows-print"></a>I cannot see the Print module in the Windows version. How can I print my images?<a href="#faq-windows-print" class="anchor" title="Link to this FAQ entry">¶</a>
-The darktable Windows packaging can not print. The Print module in darktable is using [CUPS](https://en.wikipedia.org/wiki/CUPS) on all operating systems, but that is not available on Windows. This means there was no easy way to port that functionality, and it will require further efforts to find a proper solution for printing in the Windows version as well. Until that time you can use your favorite image printing software separately to print the exported images.
+The darktable Windows packaging can not print unless you are running version 5.8 or higher. The Print module in darktable is using [CUPS](https://en.wikipedia.org/wiki/CUPS) on all operating systems except Windows (where it is not available). This means there was no easy way to port that functionality, so it took until version 5.8 to implement printing under Windows.
 
 ### <a name="faq-windows-config"></a>I read in the manual about changing some configuration setting, which supposed to be located in the user config directory. Where is the config file in the Windows version?<a href="#faq-windows-config" class="anchor" title="Link to this FAQ entry">¶</a>
 The configuration file of darktable is located at `%LOCALAPPDATA%\darktable\darktablerc`. If you change it please use a text editor which can handle Unix line endings, like Notepad++ or similar.

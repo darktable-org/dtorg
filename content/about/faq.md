@@ -143,6 +143,30 @@ Yes, there are two libraries we heavily rely on:
 
 * **lensfun** is used for lens correction. If the [lens correction](https://docs.darktable.org/usermanual/stable/en/module-reference/processing-modules/lens-correction/) module isn't showing your camera or lens, try running `lensfun-update-data` to get the newest lens database. If lens correction still does not show your camera/lens, or shows a wrong one, then please report that to [those folks](https://github.com/lensfun/lensfun).
 
+### <a name="faq-translation-missing"></a>Why is darktable not available in my language?<a href="#faq-translation-missing" class="anchor" title="Link to this FAQ entry">¶</a>
+darktable's user interface is translated by volunteers. To avoid shipping a half-translated interface, a translation is only included in a release if it is complete enough (see the [translators' guide](https://github.com/darktable-org/darktable/blob/master/doc/TRANSLATORS.md)). Every release adds and changes a lot of strings, so a translation that was included in an earlier version can fall below that threshold and be left out of a release.
+
+The best way to get your language back is to help translate it. The [translators' guide](https://github.com/darktable-org/darktable/blob/master/doc/TRANSLATORS.md) explains how to get started.
+
+If you don't mind some untranslated strings, you can also install an incomplete translation yourself:
+
+1. Download the translation for your language (`<lang>.po`, e.g. `es.po` for Spanish) from the [po folder](https://github.com/darktable-org/darktable/tree/master/po) of the darktable repository.
+2. Compile it into a `.mo` file: open it in e.g. [Poedit](https://poedit.net/) and save it (**File > Save**), which creates `<lang>.mo` next to the `.po` file. Alternatively, on the command line: `msgfmt -o darktable.mo <lang>.po`
+3. Rename the file to `darktable.mo` and copy it into the `locale` folder of your darktable installation, under `<lang>/LC_MESSAGES/` (create the folders if it doesn't exist):
+    * **Windows:** `%ProgramFiles%\darktable\share\locale\<lang>\LC_MESSAGES\`
+    * **macOS:** `/Applications/darktable.app/Contents/Resources/share/locale/<lang>/LC_MESSAGES/`
+    * **Linux:** `<install-prefix>/share/locale/<lang>/LC_MESSAGES/`, e.g. `/usr/share/locale/...` or `/opt/darktable/share/locale/...`
+4. Start darktable and select your language in the preferences.
+
+Note that the file may be removed or overwritten when you update darktable, so you might have to repeat these steps after an update.
+
+The Flatpak and AppImage versions can't be modified this way, because their installation folder is read-only. Instead, put the `<lang>/LC_MESSAGES/darktable.mo` folder structure into a folder of your choice and tell darktable to look there with the `--localedir` option:
+
+For example, with the file at `~/.darktable-locale/<lang>/LC_MESSAGES/darktable.mo`, start darktable with:
+
+* **Flatpak:** `flatpak run org.darktable.Darktable --localedir ~/.darktable-locale`
+* **AppImage:** `./darktable-<version>.AppImage --localedir ~/.darktable-locale`
+
 ## <a name="faq-linux"></a>Linux<a href="#faq-linux" class="anchor" title="Link to this FAQ section">¶</a>
 
 ### <a name="faq-red-borders"></a>After updating my system I suddenly see red borders and giant buttons everywhere!<a href="#faq-red-borders" class="anchor" title="Link to this FAQ entry">¶</a>

@@ -35,27 +35,37 @@ The usual markdown all works, but there are a couple of things to be aware of.
 
 ### Images
 
-Images that will have a caption can be wrapped in a `<figure>` tag.
+Images that will have a caption can be wrapped in a `<figure>` tag, with the caption in a `<figcaption>` tag.
 
-* If you want the image to have a caption, include a `<figcaption>` tag to wrap it.
-* If you want markdown to be parsed inside these tags, add an attribute to `<figure>`, `<figure markdown="span">`
+* Leave an empty line after the opening `<figure>` tag, so that the image can be written in markdown.
+* Surround the caption text with empty lines inside the `<figcaption>` tag, so that markdown in it is parsed as well.
 
 An example image, with caption, with markdown parsed in the figcaption:
 
 ```html
-<figure markdown='span'>
-<img src="dot-eyes.jpg" alt="ALT_TEXT">
+<figure>
+
+![ALT_TEXT](/about/dot-eyes.jpg)
+
 <figcaption>
+
 **Bolded** as well as _italics_, or even [a link](https://patdavid.net).
+
 </figcaption>
 </figure>
 ```
 
 Should render as:
 
-<figure markdown='span'>
-<img src="dot-eyes.jpg" alt="ALT_TEXT" width="640" height="479">
-<figcaption>**Bolded** as well as _italics_, or even [a link](https://patdavid.net).</figcaption>
+<figure>
+
+![ALT_TEXT](/about/dot-eyes.jpg)
+
+<figcaption>
+
+**Bolded** as well as _italics_, or even [a link](https://patdavid.net).
+
+</figcaption>
 </figure>
 
 Long captions should also wrap at the max-width of the image being included automatically.
@@ -63,16 +73,28 @@ Long captions should also wrap at the max-width of the image being included auto
 You can also use one of the utility classes to float content left or right.
 You can use `u-pull-right` or `u-pull-left`:
 
-```
-<figure markdown='span' class='u-pull-right'>
-<img src="dot-eyes.jpg" alt="ALT_TEXT">
-<figcaption>**Bolded** as well as _italics_, or even [a link](https://patdavid.net).</figcaption>
+```html
+<figure class="u-pull-right">
+
+![ALT_TEXT](/about/dot-eyes.jpg)
+
+<figcaption>
+
+**Bolded** as well as _italics_, or even [a link](https://patdavid.net).
+
+</figcaption>
 </figure>
 ```
 
-<figure markdown='span' class='u-pull-right'>
-<img src="dot-eyes.jpg" alt="ALT_TEXT">
-<figcaption>**Bolded** as well as _italics_, or even [a link](https://patdavid.net).</figcaption>
+<figure class="u-pull-right">
+
+![ALT_TEXT](/about/dot-eyes.jpg)
+
+<figcaption>
+
+**Bolded** as well as _italics_, or even [a link](https://patdavid.net).
+
+</figcaption>
 </figure>
 
 In this case I have also set a `max-width: 50%;` on the `<figure>` element if you float it left or right.
@@ -82,4 +104,4 @@ Bacon ipsum dolor amet chicken porchetta cow short loin drumstick, capicola jerk
 
 ## Lede images
 
-The old blog had ledes of size 200x100. The new one uses the aspect ratio 2.39:1 and prefers an image size of 2048x857. There is a [list of old ledes](/small_ledes.html) that we still need a big and wide version for. If you provided images for the old website it would be awesome if you could look through the list, check if any are from you and if you have them in high res, cropped to the required format. If you know that some image is from you but don't have the original any longer or prefer to not upload a high res version licensed CC-BY-SA then please tell us so we can pick some other image as a replacement.
+The old blog had ledes of size 200x100. The new one uses the aspect ratio 2.39:1 and prefers an image size of 2048x857.

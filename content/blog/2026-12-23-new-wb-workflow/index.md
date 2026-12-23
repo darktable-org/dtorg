@@ -2,7 +2,7 @@
 title: "Meet the new white balancing workflow"
 author: "Yannic Meyer & István Kovács"
 slug: meet-new-wb-workflow
-date: 2026-12-01
+date: 2026-12-23
 lede: 00-lede.jpg
 lede_author: "Yannic Meyer"
 tags:
@@ -21,7 +21,7 @@ This post tells the story of how we got here, why the new mode is worth switchin
 "White" turns out to be three different things:  
 * **Physically**, a white surface simply reflects back the light that falls on it without changing the reflected spectrum. So a "white" wall under a warm (yellowish) lamp genuinely reflects yellowish light. 
 * **Perceptually**, your brain quietly discounts the lamp and still sees the wall as white; that's color constancy (which your camera can't do). 
-* And then there's your **judgment**: even though your eyes and brain don't completely neutralize the yellowish tint of a warmly lit, white wall, you still *assume* it is white.  
+* And then there's your **judgment**: even if your eyes and brain don't completely neutralize the yellowish tint of a warmly lit, white wall, you still *assume* it is white.  
 
 White balancing is the bridge between what the sensor measured and what you perceive or assume about colors of objects.
 
@@ -44,9 +44,9 @@ _White balance_ and _color calibration_ can each be set to a different illuminan
 
 In darktable's youth, the _white balance_ module was the whole story. You set it (or trust the camera's measurement baked into the Exif data) to scale the raw red, green and blue channels so that a gray in your scene reads as R=G=B. 
 
-This approach does the job and the _white balance_ module offers the familiar temperature/tint controls you may know from other programs. But it also comes with some tradeoffs: Making the *whites* neutral is only part of adapting an image to its light: real light changes *every* color in a scene in their own way, not just the grays. Scaling raw channels doesn't account for that, so [saturated colors can drift](https://discuss.pixls.us/t/color-calibration-for-any-white-balance-pr-merged/61958/150). 
+This approach does the job and the _white balance_ module offers the familiar temperature/tint controls you may know from other programs. But it also comes with some tradeoffs: **Making the *whites* neutral is only part of adapting an image to its light: different lighting conditions change *every* color in a scene in their own way, not just the grays.** Scaling raw channels doesn't account for that, so [saturated colors can drift](https://discuss.pixls.us/t/color-calibration-for-any-white-balance-pr-merged/61958/150). 
 
-Also it assumes the lighting's colors lie in a specific range (the Planckian locus), which is limiting (more on this in this [post](https://discuss.pixls.us/t/introducing-color-calibration-module-formerly-known-as-channel-mixer-rgb/21227)). 
+Also it assumes the light's color lies on a specific curve of colors: the Planckian locus below 4000 K and the CIE daylight locus above it. Around the 4000 K transition point between the two this leads to slight inconsistencies when adjusting the temperature, and the concept is limiting for unusual sources (more on this [here](https://discuss.pixls.us/t/introducing-color-calibration-module-formerly-known-as-channel-mixer-rgb/21227)).
 
 ## _color calibration_ enters the stage
 
@@ -54,9 +54,9 @@ Also it assumes the lighting's colors lie in a specific range (the Planckian loc
 
 In December 2020, darktable 3.4 introduced _color calibration_. Its idea: instead of only neutralizing the whites, predict how the whole scene would look under a different light, using proper models of human color perception. That is a far more accurate approach compared to classic white balance. 
 
-Having two modules that both work on balancing the colors creates one problem: they must not both correct at once, or you double-correct. The workflow that shipped with _color calibration_ solved this by pinning the _white balance_ module to a fixed camera reference (D65) — a crude pre-demosaic white balance — and letting _color calibration_ do the real work.
+Having two modules that both work on balancing the colors creates one problem: they must not both correct at once, or you double-correct. The workflow that shipped with _color calibration_ solved this by pinning the _white balance_ module to a fixed camera reference (D65) and let _color calibration_ do the real work.
 
-This keeps the _input color profile_ happy: its matrix gets exactly the D65-referenced data it expects. But it comes at a cost: because _white balance_ is no longer balancing for the *scene*, _highlight reconstruction_ and _demosaic_ don't get scene-neutral data they need to properly perform. In effect this can lead to highlights ending up with a tint they shouldn't have.
+This keeps the _input color profile_ happy: its matrix gets exactly the D65-referenced data it expects. But it comes at a cost: because _white balance_ is no longer balancing for the *scene*, _highlight reconstruction_ and _demosaic_ don't get scene-neutral data they need to properly perform. In effect this can lead to highlights being reconstructed with a tint they shouldn't have.
 
 **And there's the issue of user expectations**: people expect to balance their whites in a module called _white balance_ — but this workflow asks them to do it in _color calibration_! And _color calibration_ doesn't offer the temperature/tint sliders they may know from other programs. It offers temperature control when it deems it appropriate (falling back to hue/chroma if not) and omits the tint slider altogether. This is for good reasons, as [its author considers the classic tint control flawed](https://discuss.pixls.us/t/introducing-color-calibration-module-formerly-known-as-channel-mixer-rgb/21227). But this whole setup has confused users ever since.
 
@@ -68,9 +68,7 @@ To get the best of both worlds (scene-neutral data for the early modules *and* D
 
 _White balance_ applies the camera's *as-shot* white balance (the one it measured when you pressed the shutter) so scene grays are (hopefully) neutral from the start and stay neutral through _highlight reconstruction_ and _demosaic_. To still feed _input color profile_ the camera reference (D65) its matrix needs, a hidden "late correction" swaps the applied multipliers for the reference ones just before the matrix. This in effect will tint neutral surfaces in most lighting conditions. _Color calibration_, set to *as shot in camera*, reads the white balance measurement from the Exif and finally turns grays, gray.
 
-Every early module finally gets what it wants. 
-
-But many users still don't get what they might want: white balancing in a module called _white balance_, using the familiar temperature/tint controls. 
+Every early module finally gets what it wants. **But many users still don't get what they might want**: white balancing in a module called _white balance_, using the familiar temperature/tint controls.
 
 ## New workflow: white balancing in _white balance_
 
@@ -78,21 +76,23 @@ But many users still don't get what they might want: white balancing in a module
 
 The new workflow introduced in 5.8 allows for setting the white balance in the module _white balance_ using temperature/tint sliders, ensuring scene grays are neutral for _highlight reconstruction_ and _demosaic_, making _input color profile_ happy by swapping in the camera reference (D65) multipliers. The final, perceptually accurate white balancing is then applied in _color calibration_, remote-controlled from the sliders in _white balance_.
 
-This looks far more complex then using the workflow is in practice: **You can now simply set your white balance in the module called _white balance_, with the temperature and tint sliders you might be used to from other tools, while still having _color calibration_ doing the more robust color transformations.**
+This looks far more complex then using the workflow is in practice: **You can now simply set your white balance in the module called _white balance_, with the temperature and tint sliders you might be used to from other progams, while still having _color calibration_ doing the more robust color transformations.**
 
 This is possible because _white balance_ and _color calibration_ have learned to work together: _color calibration_ gains a new illuminant setting _from the white balance module_, which allows white balance to tell color calibration what to do.
 
 An added benefit compared to the previous workflow is that you can control the white balance in the early part of the pipeline, too, instead of relying on the cameras measurment, that was used between white balance and input color profile with the approach "as shot to reference".
 
-There is also a new checkbox _prepare data for color calibration_. This is necessary for some special cases and workflows. You will want to leave this on for most cases. 
+There is also a new checkbox _prepare data for color calibration_. This is necessary for some special cases and workflows. You will want to leave this on for most cases. Turn it off only if you want to use the _white balance_ module alone, with _color calibration_ disabled as then the data shouldn't be prepared for a module that isn't doing the balancing.
 
 Advanced edits with masking for mixed lighting will still work by using multiple instances of _color calibration_ (if you want, driving the first instance through the white balance module). Existing edits are left as they were; the previous workflows aren't broken by this change. 
+
+(For anyone familiar with the previous workflow: setting the _white balance_ module to as shot with _prepare data for color calibration_ ticked reproduces exactly the old "as shot to reference" behavior outlined in the last section.)
 
 ## How to white balance?
 
 All this technical background can be daunting. Don't let it put you off: **use the workflow that feels right for you**. White balancing using only the _white balance_ module, white balancing in _color calibration_, or the new synced setup where you drive _color calibration_ from _white balance_; these are all valid, and for most images they land in a similar place.
 
-**A simple recipe that works:**
+**Want some advice?**
 
 - **Stick to the new default.** Leave _color calibration_ in *from the white balance module* and do the work in the _white balance_ module. This also gets you the temperature and tint sliders you may know from other tools.
 - **Pick a neutral.** If there's a gray or white patch in the frame (or you shot a gray card), use the _white balance_ picker on it. That gives you a trustworthy starting point in one click.
@@ -103,3 +103,5 @@ All this technical background can be daunting. Don't let it put you off: **use t
 The technically correct approach is to white balance *as if* the scene were lit by a neutral white light first (turning physical grays, gray), and apply any creative coloring afterwards (say, warming the highlights of a sunset in _color balance rgb_). But even that isn't strictly necessary: you can absolutely use white balance to color your edit however you like, just know that you'll pay some price in color accuracy with this.
 
 **And if you already have a way that works for you — _white balance_ only, or _color calibration_ with _hue_ and _chroma_ — keep it. Nothing here forces a change.**
+
+*Note: The documentation of the new workflow for [darktables manual](https://docs.darktable.org/usermanual/stable/en/) is still under construction. This article will be updated with links once it is in place.*

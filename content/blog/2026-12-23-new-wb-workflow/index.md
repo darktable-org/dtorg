@@ -31,12 +31,11 @@ To understand the setup, it helps to know what each module along the raw pipelin
 
 ![Diagram: what each early-pipeline module needs from the data](01-modules.svg)
 
-- _White balance_ scales the raw sensor readings, before _demosaic_, in the camera's own color space, so that a gray surface under the scene's light comes out as R=G=B (an untinted gray).
+- _White balance_ scales the raw sensor readings, before _demosaic_, in the camera's own color space, so that, when set correctly, a gray surface under the scene's light comes out as R=G=B (an untinted gray).
 - _Highlight reconstruction_ and _demosaic_ work best when neutral surfaces are already neutral: they rebuild clipped highlights and interpolate the color filter array assuming balanced channels. Tinted neutrals throw them off and can leave you with tinted highlights.
 - _Input color profile_ turns camera RGB into darktable's working space (linear Rec.2020, balanced for D50) with a matrix. That matrix is built for data balanced to the camera's reference white (D65, a standard ~6500 K daylight white), so it works best when it's fed exactly that.
-- _Color calibration_ is meant for perceptually accurate white balancing: reproducing the colors correctly as one would have seen them under a given lighting. It does a perceptually accurate chromatic adaptation, in a space modeled on human cone response (CAT16 by default). It wants well-defined data plus the *true* scene light.
+- _Color calibration_ is meant for perceptually accurate white balancing: reproducing the colors correctly as one would have seen them under a given lighting. It does a perceptually accurate chromatic adaptation, in a space modeled on human cone response (CAT16 by default).
 
-_White balance_ and _color calibration_ can each be set to a different illuminant. When they are, something that's neutral after _white balance_ comes out tinted after _color calibration_.
 
 ## Ancient history: _white balance_ did all the work
 
@@ -56,7 +55,7 @@ In December 2020, darktable 3.4 introduced _color calibration_. Its idea: instea
 
 Having two modules that both work on balancing the colors creates one problem: they must not both correct at once, or you double-correct. The workflow that shipped with _color calibration_ solved this by pinning the _white balance_ module to a fixed camera reference (D65) and let _color calibration_ do the real work.
 
-This keeps the _input color profile_ happy: its matrix gets exactly the D65-referenced data it expects. But it comes at a cost: because _white balance_ is no longer balancing for the *scene*, _highlight reconstruction_ and _demosaic_ don't get scene-neutral data they need to properly perform. In effect this can lead to highlights being reconstructed with a tint they shouldn't have.
+This keeps the _input color profile_ happy: its matrix gets exactly the D65-referenced data it expects. But it comes at a cost: because _white balance_ is no longer balancing for the *scene*, _highlight reconstruction_ and _demosaic_ potentially don't get the scene-neutral data they need to properly perform. In effect this can lead to highlights being reconstructed with a tint they shouldn't have.
 
 **And there's the issue of user expectations**: people expect to balance their whites in a module called _white balance_ — but this workflow asks them to do it in _color calibration_! And _color calibration_ doesn't offer the temperature/tint sliders they may know from other programs. It offers temperature control when it deems it appropriate (falling back to hue/chroma if not) and omits the tint slider altogether. This is for good reasons, as [its author considers the classic tint control flawed](https://discuss.pixls.us/t/introducing-color-calibration-module-formerly-known-as-channel-mixer-rgb/21227). But this whole setup has confused users ever since.
 
@@ -66,7 +65,7 @@ This keeps the _input color profile_ happy: its matrix gets exactly the D65-refe
 
 To get the best of both worlds (scene-neutral data for the early modules *and* D65 reference data for the _input color profile_'s matrix) darktable gained a mode called **as shot to reference**.
 
-_White balance_ applies the camera's *as-shot* white balance (the one it measured when you pressed the shutter) so scene grays are (hopefully) neutral from the start and stay neutral through _highlight reconstruction_ and _demosaic_. To still feed _input color profile_ the camera reference (D65) its matrix needs, a hidden "late correction" swaps the applied multipliers for the reference ones just before the matrix. This in effect will tint neutral surfaces in most lighting conditions. _Color calibration_, set to *as shot in camera*, reads the white balance measurement from the Exif and finally turns grays, gray.
+_White balance_ applies the camera's *as-shot* white balance (the one it measured when you pressed the shutter) so scene grays are (hopefully) neutral from the start and stay neutral through _highlight reconstruction_ and _demosaic_. To still feed _input color profile_ the camera reference (D65) its matrix needs, a hidden "late correction" swaps the applied multipliers for the reference ones just before the matrix. _Color calibration_, set to *as shot in camera*, reads the white balance measurement from the Exif (or is set by the user) and finally turns grays, gray.
 
 Every early module finally gets what it wants. **But many users still don't get what they might want**: white balancing in a module called _white balance_, using the familiar temperature/tint controls.
 
@@ -86,7 +85,7 @@ There is also a new checkbox _prepare data for color calibration_. This is neces
 
 Advanced edits with masking for mixed lighting will still work by using multiple instances of _color calibration_ (if you want, driving the first instance through the white balance module). Existing edits are left as they were; the previous workflows aren't broken by this change. 
 
-(For anyone familiar with the previous workflow: setting the _white balance_ module to as shot with _prepare data for color calibration_ ticked reproduces exactly the old "as shot to reference" behavior outlined in the last section.)
+(For anyone familiar with the previous workflow: setting the _white balance_ module to _as shot_ with _prepare data for color calibration_ ticked reproduces exactly the old "as shot to reference" behavior outlined in the previous section.)
 
 ## How to white balance?
 

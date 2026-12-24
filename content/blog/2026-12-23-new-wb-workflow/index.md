@@ -81,7 +81,7 @@ This is possible because _white balance_ and _color calibration_ have learned to
 
 An added benefit compared to the previous workflow is that you can control the white balance in the early part of the pipeline, too, instead of relying on the cameras measurment, that was used between white balance and input color profile with the approach "as shot to reference".
 
-There is also a new checkbox _prepare data for color calibration_. This is necessary for some special cases and workflows. You will want to leave this on for most cases. Turn it off only if you want to use the _white balance_ module alone, with _color calibration_ disabled as then the data shouldn't be prepared for a module that isn't doing the balancing.
+There is also a new checkbox _prepare data for color calibration_ in the _white balance_ module, which toggles the "late correction" that swaps the multipliers set by the _white balance_ module for the D65 reference multipliers just before _input color profile_. You will want to leave this on for almost all cases. Turn it off only if you want to use the _white balance_ module alone, with _color calibration_ disabled, or for the [color calibration matrix workaround](https://docs.darktable.org/usermanual/stable/en/module-reference/processing-modules/color-calibration/#caveats).
 
 Advanced edits with masking for mixed lighting will still work by using multiple instances of _color calibration_ (if you want, driving the first instance through the white balance module). Existing edits are left as they were; the previous workflows aren't broken by this change. 
 

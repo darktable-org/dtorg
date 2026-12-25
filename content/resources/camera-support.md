@@ -51,7 +51,8 @@ The table has the following fields:
 - **WB Presets:** If darktable has white balance presets for the camera so you can choose things like "Daylight" and "Fluorescent" in the white balance module
 - **Noise Profile:** If darktable has a noise profile so you can use the profiled denoise module with the camera
 
-The table is based on the source code from the 5.6.2 release.
+<!-- Begin camera list -->
+The table is based on the source code from the 5.8 release.
 
 ### Canon
 
@@ -99,6 +100,7 @@ The table is based on the source code from the 5.6.2 release.
 | EOS 80D                 |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | EOS 850D                | EOS Kiss X10i, EOS Rebel T8i                                                                  | ❌ No       | ✅ Yes         | LibRaw   |
 | EOS 90D                 |                                                                                               | ✅ Yes      | ✅ Yes         | LibRaw   |
+| EOS C50                 |                                                                                               | ❌ No       | ❌ No          | LibRaw   |
 | EOS D2000C              |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | EOS D30                 |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | EOS D60                 |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
@@ -122,8 +124,10 @@ The table is based on the source code from the 5.6.2 release.
 | EOS R5 C                |                                                                                               | ❌ No       | ✅ Yes         | LibRaw   |
 | EOS R5 Mark II          |                                                                                               | ✅ Yes      | ✅ Yes         | LibRaw   |
 | EOS R50                 |                                                                                               | ✅ Yes      | ✅ Yes         | LibRaw   |
+| EOS R50 V               |                                                                                               | ❌ No       | ❌ No          | LibRaw   |
 | EOS R6                  |                                                                                               | ✅ Yes      | ✅ Yes         | LibRaw   |
 | EOS R6 Mark II          |                                                                                               | ✅ Yes      | ✅ Yes         | LibRaw   |
+| EOS R6 Mark III         |                                                                                               | ❌ No       | ✅ Yes         | LibRaw   |
 | EOS R7                  |                                                                                               | ✅ Yes      | ✅ Yes         | LibRaw   |
 | EOS R8                  |                                                                                               | ✅ Yes      | ✅ Yes         | LibRaw   |
 | EOS RP                  |                                                                                               | ✅ Yes      | ✅ Yes         | LibRaw   |
@@ -205,6 +209,7 @@ The table is based on the source code from the 5.6.2 release.
 | PowerShot SX60 HS       |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | PowerShot SX70 HS       |                                                                                               | ❌ No       | ❌ No          | LibRaw   |
 | PowerShot SX710 HS      |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
+| PowerShot V1            |                                                                                               | ❌ No       | ❌ No          | LibRaw   |
 
 ### DJI
 
@@ -298,6 +303,7 @@ The table is based on the source code from the 5.6.2 release.
 | X-T4                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | X-T5                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | X-T50                   |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
+| X-T6                    |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | X100F                   |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | X100S                   |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | X100T                   |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
@@ -332,6 +338,7 @@ The table is based on the source code from the 5.6.2 release.
 | H5D-50c                 | CFV-50c                                                                                       | ❌ No       | ❌ No          | RawSpeed |
 | H6D-100c                |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | L1D-20c                 |                                                                                               | ❌ No       | ✅ Yes         | RawSpeed |
+| Lunar                   |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | X1D                     |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | X1D II 50C              | CFV II 50C                                                                                    | ❌ No       | ❌ No          | RawSpeed |
 | X2D 100C                | CFV 100C                                                                                      | ❌ No       | ❌ No          | RawSpeed |
@@ -432,6 +439,7 @@ The table is based on the source code from the 5.6.2 release.
 | Q2 Monochrom            |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | Q3                      |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | Q3 43                   |                                                                                               | ❌ No       | ✅ Yes         | RawSpeed |
+| Q3 43 Monochrom         |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | Q3 Monochrom            |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | S (Typ 007)             |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | S2                      |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
@@ -555,6 +563,7 @@ The table is based on the source code from the 5.6.2 release.
 | D800                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | D800E                   |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | D810                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
+| D810A                   |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | D850                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | D90                     |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | Df                      |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
@@ -575,6 +584,7 @@ The table is based on the source code from the 5.6.2 release.
 | Z50_2                   |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | Z5_2                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | Z6_3                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
+| ZR                      |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 
 ### OM System
 
@@ -584,7 +594,8 @@ The table is based on the source code from the 5.6.2 release.
 | OM-1 Mark II            |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | OM-3                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | OM-5                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
-| OM-5 Mark II            |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
+| OM-5 Mark II            |                                                                                               | ❌ No       | ✅ Yes         | RawSpeed |
+| PEN                     |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | TG-7                    |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 
 ### Olympus
@@ -641,6 +652,7 @@ The table is based on the source code from the 5.6.2 release.
 | E-PM2                   |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | PEN-F                   |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | SH-2                    |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
+| SP320                   |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | SP350                   |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | SP500UZ                 |                                                                                               | ✅ Yes      | ❌ No          | RawSpeed |
 | SP510UZ                 |                                                                                               | ✅ Yes      | ❌ No          | RawSpeed |
@@ -668,7 +680,7 @@ The table is based on the source code from the 5.6.2 release.
 | Model                   | Aliases                                                                                       | WB Presets | Noise Profile | Decoder  |
 | ----------------------- | --------------------------------------------------------------------------------------------- | ---------- | ------------- | -------- |
 | DC-FZ10002              |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
-| DC-FZ82                 | DC-FZ80, DC-FZ80D, DC-FZ82D, DC-FZ85, DC-FZ85D                                                | ❌ No       | ❌ No          | RawSpeed |
+| DC-FZ82                 | DC-FZ45, DC-FZ80, DC-FZ80D, DC-FZ82D, DC-FZ83, DC-FZ85, DC-FZ85D                              | ❌ No       | ❌ No          | RawSpeed |
 | DC-G100                 | DC-G100D, DC-G110                                                                             | ❌ No       | ❌ No          | RawSpeed |
 | DC-G9                   |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | DC-G95                  | DC-G90, DC-G91, DC-G95D, DC-G97, DC-G99, DC-G99D                                              | ❌ No       | ✅ Yes         | RawSpeed |
@@ -681,6 +693,7 @@ The table is based on the source code from the 5.6.2 release.
 | DC-GH7                  |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | DC-GX880                | DC-GF10, DC-GF90                                                                              | ❌ No       | ❌ No          | RawSpeed |
 | DC-GX9                  | DC-GX7MK3                                                                                     | ✅ Yes      | ✅ Yes         | RawSpeed |
+| DC-L10                  |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | DC-LX100M2              |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | DC-S1                   |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | DC-S1H                  |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
@@ -695,6 +708,7 @@ The table is based on the source code from the 5.6.2 release.
 | DC-TZ202                | DC-TZ200, DC-TZ200D, DC-TZ202D, DC-TZ220, DC-TZ220D, DC-ZS200, DC-ZS200D, DC-ZS220, DC-ZS220D | ❌ No       | ❌ No          | RawSpeed |
 | DC-TZ90                 | DC-TZ91, DC-TZ92, DC-TZ93, DC-ZS70                                                            | ❌ No       | ✅ Yes         | RawSpeed |
 | DC-TZ96                 | DC-TZ95, DC-TZ95D, DC-TZ96D, DC-TZ99, DC-ZS80, DC-ZS80D, DC-ZS99                              | ✅ Yes      | ✅ Yes         | RawSpeed |
+| DC-ZS300                |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | DMC-CM1                 |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | DMC-FX150               |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | DMC-FZ100               |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
@@ -847,6 +861,7 @@ The table is based on the source code from the 5.6.2 release.
 | G920F                   |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | G935F                   |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | GX-1L                   |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
+| GX-1S                   |                                                                                               | ✅ Yes      | ❌ No          | RawSpeed |
 | GX10                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | GX20                    |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | NX mini                 |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
@@ -875,6 +890,7 @@ The table is based on the source code from the 5.6.2 release.
 | BF                      |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | DP1                     |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | DP1 Merrill             |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
+| FP2                     |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | fp                      |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | fp L                    |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | sd Quattro              |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
@@ -915,6 +931,7 @@ The table is based on the source code from the 5.6.2 release.
 | DSC-RX10M2              |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | DSC-RX10M3              |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | DSC-RX10M4              |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
+| DSC-RX10M5              |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | DSC-RX1R                |                                                                                               | ✅ Yes      | ❌ No          | RawSpeed |
 | DSC-RX1RM2              |                                                                                               | ✅ Yes      | ❌ No          | RawSpeed |
 | DSC-RX1RM3              |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
@@ -964,7 +981,7 @@ The table is based on the source code from the 5.6.2 release.
 | ILCE-7RM3               | ILCE-7RM3A                                                                                    | ✅ Yes      | ✅ Yes         | RawSpeed |
 | ILCE-7RM4               | ILCE-7RM4A                                                                                    | ✅ Yes      | ✅ Yes         | RawSpeed |
 | ILCE-7RM5               |                                                                                               | ❌ No       | ✅ Yes         | RawSpeed |
-| ILCE-7RM6               |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
+| ILCE-7RM6               |                                                                                               | ❌ No       | ✅ Yes         | RawSpeed |
 | ILCE-7S                 |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | ILCE-7SM2               |                                                                                               | ✅ Yes      | ❌ No          | RawSpeed |
 | ILCE-7SM3               |                                                                                               | ❌ No       | ✅ Yes         | RawSpeed |
@@ -975,6 +992,7 @@ The table is based on the source code from the 5.6.2 release.
 | ILME-FX2                |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | ILME-FX3                | ILME-FX3A                                                                                     | ❌ No       | ❌ No          | RawSpeed |
 | ILME-FX30               |                                                                                               | ✅ Yes      | ❌ No          | RawSpeed |
+| ILX-LR1                 |                                                                                               | ❌ No       | ❌ No          | RawSpeed |
 | NEX-3                   |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |
 | NEX-3N                  |                                                                                               | ✅ Yes      | ❌ No          | RawSpeed |
 | NEX-5                   |                                                                                               | ✅ Yes      | ✅ Yes         | RawSpeed |

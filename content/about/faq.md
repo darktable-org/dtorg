@@ -51,9 +51,16 @@ Unlike with a JPEG, the data stored in a raw file is not suitable for display an
 While some of the default modules can be considered optional in certain situations, as a beginner you should treat them all as required until you fully understand their purpose.
 
 ### <a name="faq-very-dark"></a>No, I mean my images are **very** dark, not just dull<a href="#faq-very-dark" class="anchor" title="Link to this FAQ entry">¶</a>
-If you are using Dynamic Range, Highlight Preservation, or HDR modes, your camera is deliberately underexposing the image by using a lower ISO than you've set (this lower ISO is recorded in the image's metadata), and is relying on post-processing lightening to give a "normal"-looking image with better highlight definition. darktable is unable to determine the corrections needed (which are proprietary and often in the form of a custom tone curve instead of simple EV correction), so [you will need to manually apply the correction](https://docs.darktable.org/usermanual/stable/en/overview/workflow/process/#why-doesnt-the-raw-image-look-like-the-jpeg). For Fujifilm, DR200 mode needs an additional +1 EV exposure correction and DR400 mode needs +2 EV. For Nikon Z-series cameras, HLG tone mode needs an additional +2 EV and probably some tone curve adjustment.
 
-As of version 5.4, darktable can interpret the metadata for *some* manufacturers and automatically apply an appropriate compensation in the [exposure](https://docs.darktable.org/usermanual/stable/en/module-reference/processing-modules/exposure/) module, but it is not able to adjust the tone curve to match automatically.
+There are two common reasons for this:
+
+* **You used exposure compensation on your camera.** By default, darktable assumes you use the cameras exposure compensation to expose to the right (ETTR) and reverses this with (_compensate camera exposure_) in the exposure module. An image shot at +1 EV is darkened by 1 EV, and an image shot at -1 EV is brightened by 1 EV. If you want to keep the brightness you chose when taking the photo, turn this option off.
+
+* **Your camera was set to a dynamic range, highlight preservation or HDR mode.** In these modes the camera deliberately underexposes the raw file to protect the highlights and brightens its own JPEG. Since version 5.4, darktable detects many of these modes on Canon, Fujifilm, Nikon, Olympus and Pentax cameras and compensates for them automatically using _highlight preservation mode_ in the exposure module.
+
+Both options are in the [exposure](https://docs.darktable.org/usermanual/stable/en/module-reference/processing-modules/exposure/#module-controls) module and are explained in the manual. If the image is still too dark, adjust the _exposure_ slider in the same module.
+
+Furthermore darktable doesn't reproduce the camera's tone curve, so the image may still look different from the JPEG.
 
 ### <a name="faq-grey-interface"></a>Why is the interface so flat and grey?<a href="#faq-grey-interface" class="anchor" title="Link to this FAQ entry">¶</a>
 The default theme has been carefully designed to limit certain optical illusions that affect how brightness, contrast and saturation are perceived. Changing to a darker theme, in particular, can lead to images that are too dark or over-saturated. This is explained in detail in the manual [here](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/darkroom/color-assessment/), [here](https://docs.darktable.org/usermanual/stable/en/preferences-settings/general/) and [here](https://docs.darktable.org/usermanual/stable/en/overview/workflow/process/#edit-in-a-controlled-environment).

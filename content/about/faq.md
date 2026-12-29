@@ -29,9 +29,12 @@ Yes and no. Darktable is an alternative to Lightroom the same way any other raw 
 No. Presets (what darktable calls styles) are specific to the program that created them. It can, however, use LUTs in several different formats, so that may be a solution if cross-program compatibility is needed.
 
 ### <a name="faq-import-edits"></a>Can darktable import edits from other programs?<a href="#faq-import-edits" class="anchor" title="Link to this FAQ entry">¶</a>
-No. Due to differences in how processing works in different programs, this is simply not possible to do properly. There is some very basic support for importing Lightroom edits, but that code is old and somewhat broken and you're probably best off discarding the edit history after import and just start over.
 
-We have a [blog post](https://www.darktable.org/2024/12/howto-in-5.0/) to help you figure out how to do the equivalents of Lightroom actions in darktable.
+Only from Lightroom, and only in part. darktable can read ratings, color labels, tags, GPS data and some basic edits from Lightroom's XMP sidecar files. The manual lists [what is supported](https://docs.darktable.org/usermanual/stable/en/overview/sidecar-files/sidecar-import/).
+
+Do not expect darktables starting point to look like the lightroom edit though. The programs are fundamentally different. Treat imported edits as a starting point, or discard the history and start over. 
+
+We have a [blog post](https://www.darktable.org/2024/12/howto-in-5.0/) to help you figure out how to do the equivalents of Lightroom actions in darktable. Also take a look at this [how to guide](https://www.darktable.org/2025/12/darktable-5.4-beginner-workflow/) and consider our [collection of resources](https://www.darktable.org/resources/). 
 
 ### <a name="faq-dcp"></a>Does darktable support DCP camera profiles?<a href="#faq-dcp" class="anchor" title="Link to this FAQ entry">¶</a>
 No, only ICC profiles are supported. And this is unlikely to change, since DCPs are intended for a fundamentally different processing pipeline. If this is important to you, we recommend you try [RawTherapee](https://rawtherapee.com/) or [ART](https://artraweditor.github.io/) instead.

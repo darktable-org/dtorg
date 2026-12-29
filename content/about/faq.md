@@ -66,7 +66,7 @@ Both options are in the [exposure](https://docs.darktable.org/usermanual/stable/
 Furthermore darktable doesn't reproduce the camera's tone curve, so the image may still look different from the JPEG.
 
 ### <a name="faq-grey-interface"></a>Why is the interface so flat and grey?<a href="#faq-grey-interface" class="anchor" title="Link to this FAQ entry">¶</a>
-The default theme has been carefully designed to limit certain optical illusions that affect how brightness, contrast and saturation are perceived. Changing to a darker theme, in particular, can lead to images that are too dark or over-saturated. This is explained in detail in the manual [here](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/darkroom/color-assessment/), [here](https://docs.darktable.org/usermanual/stable/en/preferences-settings/general/) and [here](https://docs.darktable.org/usermanual/stable/en/overview/workflow/process/#edit-in-a-controlled-environment).
+The default theme has been carefully designed to limit certain optical illusions that affect how brightness, contrast and saturation are perceived. Changing to a darker theme, in particular, can lead to images that are too dark or over-saturated. The manual [explains why](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/darkroom/color-assessment/). You can change the theme in [preferences > general](https://docs.darktable.org/usermanual/stable/en/preferences-settings/general/).
 
 ### <a name="faq-rename-files"></a>How do I rename files on my hard disk?<a href="#faq-rename-files" class="anchor" title="Link to this FAQ entry">¶</a>
 
@@ -141,9 +141,9 @@ For issues/bugs, please use [GitHub Issues](https://github.com/darktable-org/dar
 There is no built-in support for sharing darktable's database and settings across multiple computers. Some possible setups on how to use darktable on multiple computers are available in the [manual](https://docs.darktable.org/usermanual/stable/en/special-topics/multiple-computers/).
 
 ### <a name="faq-deprecated-module"></a>My favourite module has been removed from darktable. What happened and can I get it back?<a href="#faq-deprecated-module" class="anchor" title="Link to this FAQ entry">¶</a>
-Occasionally an old module may be deprecated and become unavailable for new edits. However, this only happens if there are quality or technical issues with that module and a suitable replacement is available.
+Occasionally an old module may be deprecated and become unavailable for new edits. However, this only happens if there are quality or technical issues with that module and a suitable replacement is available. They still work in old edits, but can't be added to new ones. 
 
-If, for some reason, you really want to continue using it, you can open an old edit using that module and create a style, which you can then apply to new edits. But, as said, there are good reasons for why it was deprecated, so you're encouraged to use the replacement instead.
+See [the manual](https://docs.darktable.org/usermanual/stable/en/darkroom/processing-modules/deprecated/) for details and a workaround. But there are good reasons for why modules are deprecated, so you're encouraged to use the replacements instead.
 
 ### <a name="faq-sigill"></a>darktable crashes with SIGILL. What's up?<a href="#faq-sigill" class="anchor" title="Link to this FAQ entry">¶</a>
 Due to the large number of mathematically intense operations which the Image Operators (IOPs) perform, the minimum requirement for an x86 CPU to run darktable is one which supports SSE2. If your CPU does not support SSE2 more than twenty years after the feature's introduction, then it really is time to upgrade. Please see [the Wikipedia page](https://en.wikipedia.org/wiki/SSE2) for more details on SSE2-capable CPUs.
@@ -175,7 +175,7 @@ Yes, there are two libraries we heavily rely on:
 
 * **exiv2** is used for reading metadata from image files. If something isn't shown correctly in the [image information](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/shared/image-information/) panel on the left side then please check with the command line tool `exiv2` and report any problems upstream on [their bug tracker](https://github.com/Exiv2/exiv2/issues) – there isn't much we can do to fix those things ourselves.
 
-* **lensfun** is used for lens correction. If the [lens correction](https://docs.darktable.org/usermanual/stable/en/module-reference/processing-modules/lens-correction/) module isn't showing your camera or lens, try running `lensfun-update-data` to get the newest lens database. If lens correction still does not show your camera/lens, or shows a wrong one, then please report that to [those folks](https://github.com/lensfun/lensfun).
+* **lensfun** provides correction data for many lenses. If your camera or lens is missing or wrongly detected, see [the manual](https://docs.darktable.org/usermanual/stable/en/module-reference/processing-modules/lens-correction/#lensfun-correction-data).
 
 ### <a name="faq-translation-missing"></a>Why is darktable not available in my language?<a href="#faq-translation-missing" class="anchor" title="Link to this FAQ entry">¶</a>
 darktable's user interface is translated by volunteers. To avoid shipping a half-translated interface, a translation is only included in a release if it is complete enough (see the [translators' guide](https://github.com/darktable-org/darktable/blob/master/doc/TRANSLATORS.md)). Every release adds and changes a lot of strings, so a translation that was included in an earlier version can fall below that threshold and be left out of a release.
@@ -212,13 +212,14 @@ darktable uses GTK3 to create its GUI. We make heavy use of styling to change th
 ## <a name="faq-flatpak"></a>Flatpak<a href="#faq-flatpak" class="anchor" title="Link to this FAQ section">¶</a>
 
 ### <a name="faq-flatpak-locations"></a>Where are the darktable files in flatpak?<a href="#faq-flatpak-locations" class="anchor" title="Link to this FAQ entry">¶</a>
-The darktable files live at: `~/.var/app/org.darktable.Darktable`
+
+In `~/.var/app/org.darktable.Darktable`. 
+
+The configuration and cache directories are listed [in the manual](https://docs.darktable.org/usermanual/stable/en/preferences-settings/config-directory/).
 
 ### <a name="faq-flatpak-terminal"></a>How do I start darktable from terminal?<a href="#faq-flatpak-terminal" class="anchor" title="Link to this FAQ entry">¶</a>
 
-To start darktable from terminal use: `flatpak run org.darktable.Darktable`
-
-You can also invoke options like: `flatpak run org.darktable.Darktable -d perf`
+Use `flatpak run org.darktable.Darktable` and append any options, e.g. `-d perf`. See [the manual](https://docs.darktable.org/usermanual/stable/en/special-topics/program-invocation/invocation-per-os/) for other programs such as `darktable-cltest`.
 
 ### <a name="faq-flatpak-ai"></a>Does the Flatpak support darktable's AI features?<a href="#faq-flatpak-ai" class="anchor" title="Link to this FAQ entry">¶</a>
 Yes, as of November 2026 the Flatpak release of darktable does include darktable's AI features. 
@@ -246,9 +247,13 @@ More information here:
 * Windows 11 Pro security blocks installs. To resolve, go to Windows Security > App & browser control > Exploit Protection Settings > Force Randomization and set the Force Randomization for images (Mandatory ASLR) to "Off", and reboot Windows.
 
 ### <a name="faq-windows-locations"></a>Install file locations<a href="#faq-windows-locations" class="anchor" title="Link to this FAQ entry">¶</a>
+
 The install of darktable creates the following folders:
-* `%ProgramFiles%\darktable\` - the program files to run darktable
-* `%LOCALAPPDATA%\darktable\` - configuration (darktablerc), databases (data.db and library.db), styles, and backup files are stored here. If the user manual references `.config/darktable/`, it means this location on Windows.
+
+* Program files: `%ProgramFiles%\darktable\`
+* Configuration (darktablerc), databases, backups, styles: `%LOCALAPPDATA%\darktable\`
+
+See [the manual](https://docs.darktable.org/usermanual/stable/en/preferences-settings/config-directory/) for more information on the configuration directory. 
 
 ### <a name="faq-windows-opencl"></a>How does the OpenCL support in darktable work on Windows?<a href="#faq-windows-opencl" class="anchor" title="Link to this FAQ entry">¶</a>
 The Windows port of darktable fully supports OpenCL with all the performance benefits, assuming you have a GPU with appropriate OpenCL drivers installed. Popular NVIDIA and AMD GPUs are working fine, but please note that in some cases the default drivers which are installed/updated by Windows Update do not necessarily contain the OpenCL driver. The best solution is typically to install the driver directly from the GPU manufacturers (like [NVIDIA drivers](http://www.nvidia.com/Download/index.aspx?lang=en-us) or [AMD drivers](http://support.amd.com/en-us/download)), and check the OpenCL support in the driver first.
@@ -264,7 +269,7 @@ The configuration file of darktable is located at `%LOCALAPPDATA%\darktable\dark
 ### <a name="faq-windows-language"></a>I have started darktable and its user interface is Finnish/Italian/Urdu/etc. How can I change the language of the user interface to English?<a href="#faq-windows-language" class="anchor" title="Link to this FAQ entry">¶</a>
 By default darktable uses your operating system's language and if a localization is available in that language it will start using that localization for the user interface. You can override that and switch to an English user interface in multiple ways:
 
-* You can change the _interface language_ in [preferences > general](https://docs.darktable.org/usermanual/stable/en/preferences-settings/general/) and restart darktable
+* You can change the _interface language_ in [preferences > general](https://docs.darktable.org/usermanual/stable/en/preferences-settings/general/) and restart darktable. If you can't find the setting because you don't understand the current language, start darktable once with `darktable --conf ui_last/gui_language=C` and then select English in the preferences.
 * You can launch darktable using the command line `darktable --conf ui_last/gui_language=C`
 * You can change the darktable shortcut in the Start Menu and append `--conf ui_last/gui_language=C` to the Target field
 * You can change this setting in the configuration file itself. Open with an editor the configuration file of darktable `%LOCALAPPDATA%\darktable\darktablerc`, find the line `ui_last/gui_language=` and modify it to `ui_last/gui_language=C`. Please use a text editor which can handle Unix line endings, like Notepad++ or similar

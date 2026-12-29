@@ -81,7 +81,13 @@ darktable's interface is organised into modules. You can find a full list [in th
 You have to import a single image or a film roll (directory) using the [import module](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/lighttable/import/) on the left side of the lighttable.
 
 ### <a name="faq-filter"></a>Ok, I imported some images, but I still don't see anything, though after importing a single image it is shown in darkroom mode.<a href="#faq-filter" class="anchor" title="Link to this FAQ entry">¶</a>
-You may have applied a filter, such as showing only certain star ratings. In either the [collection filters module](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/shared/collection-filters/) or [top panel](https://docs.darktable.org/usermanual/stable/en/overview/user-interface/top-panel/), make sure module order is set to "all images" and that all possible star ratings and no color labels have been selected. You may also want to check the *initial rating* parameter in the import module.
+
+They are probably hidden by a filter, for example one that only shows certain star ratings.
+
+* **Reset the filters:** Click the reset button of the [collection filters](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/shared/collection-filters/) module. By default, images with any star rating and any color label are shown.
+* **Check the collection:** Make sure the folder you imported is selected in the [collections](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/shared/collections/) module.
+
+If this keeps happening with newly imported images, check the _initial rating_ in the [import](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/lighttable/import/) module. Images imported with a rating outside your current filter are hidden right away.
 
 ### <a name="faq-wb-error"></a>Why do I get an error about white balance being applied twice?<a href="#faq-wb-error" class="anchor" title="Link to this FAQ entry">¶</a>
 

@@ -297,10 +297,3 @@ darktable is developed for Linux, but it was ported to build on Mac. If you expe
 ### <a name="faq-mac-intel"></a>Why is there no official release for Intel Macs?<a href="#faq-mac-intel" class="anchor" title="Link to this FAQ entry">¶</a>
 
 [Homebrew](https://brew.sh/), which is used to build darktable for Mac through our GitHub actions, has [discontinued support](https://brew.sh/2026/09/13/homebrew-7.0.0/) for Intel Macs, so there are no current releases for Intel Macs. The last version released for Intel Macs was [5.6.1](https://github.com/darktable-org/darktable/releases/tag/release-5.6.1). Community-built versions for Intel Macs are often available on the [forum](https://discuss.pixls.us/c/software/darktable/19). Please note that these builds are unofficial and not supported by the darktable project.
-
-## <a name="faq-old-versions"></a>Very Old Versions<a href="#faq-old-versions" class="anchor" title="Link to this FAQ section">¶</a>
-
-These questions are probably not affecting many people these days, but we kept them for historical reasons.
-
-### <a name="faq-old-presets"></a>My auto-applied presets aren't enabled for pictures imported before upgrade to version 1.1 (or higher), what's happening?<a href="#faq-old-presets" class="anchor" title="Link to this FAQ entry">¶</a>
-This is intended. In the pre-1.1 era, modules that were enabled by default didn't get recorded in the history stack, which meant that changing these presets would retroactively change your pictures. It was decided that this is totally broken behaviour and since darktable version 1.1 auto-enabled modules for newly imported pictures are saved in history stack. However this change left all old photos without any user-defined auto-applied presets enabled. To fix this you will have to manually edit them. We suggest making a style out of preset, filtering photos to which it should apply using collect module, then selecting all in resulting collection and applying the style, repeat for every needed preset.

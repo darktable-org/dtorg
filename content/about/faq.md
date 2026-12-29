@@ -148,11 +148,17 @@ Due to the large number of mathematically intense operations which the Image Ope
 ### <a name="faq-tethering"></a>I attached and turned on my camera, but it doesn't show up in darktable, what's wrong?<a href="#faq-tethering" class="anchor" title="Link to this FAQ entry">¶</a>
 If the camera in question is supported by `libgphoto2`, then the most likely cause is that some other process is blocking the device.
 
-If you're using Linux, check that your desktop environment hasn't auto-mounted it.
+If you're using **Linux**, check that your desktop environment hasn't auto-mounted it.
 
-In case of Mac OS X, there's PTPCamera daemon which starts for every attached camera, so you must kill it before you can use the camera in darktable. Either run `killall PTPCamera` or implement more automated solution like described at the bottom of this page: [https://micro-manager.org/wiki/GPhoto](https://micro-manager.org/wiki/GPhoto).
+On **macOS**, a system process called `ptpcamerad` (`PTPCamera` on older versions) claims every connected camera. Quit all apps that may access the camera, such as Photos, Preview, Image Capture or the camera manufacturer's software, then reconnect the camera. If that doesn't help, restart your Mac.
 
-On Windows the situation is a little more complicated. libgphoto2 doesn't work with the default Windows drivers used for connecting them via USB. For tethering to work (in general for libgphoto2 and libusb to work):
+If the camera is still blocked, run this command in the Terminal and leave it running while you use the camera in darktable. macOS restarts the process whenever it is stopped, so stopping it once is not enough. Press Ctrl+C to end the command.
+
+```
+while true; do killall -9 ptpcamerad 2>/dev/null; sleep 1; done
+```
+
+On **Windows** the situation is a little more complicated. libgphoto2 doesn't work with the default Windows drivers used for connecting them via USB. For tethering to work (in general for libgphoto2 and libusb to work):
 
 * Use [this program](http://zadig.akeo.ie/) to install USB driver on Windows for your camera
 * Follow [the description](https://github.com/pbatard/libwdi/wiki/Zadig).

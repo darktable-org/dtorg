@@ -153,12 +153,12 @@ If the camera in question is supported by `libgphoto2`, then the most likely cau
 
 If you're using **Linux**, check that your desktop environment hasn't auto-mounted it.
 
-On **macOS**, a system process called `ptpcamerad` (`PTPCamera` on older versions) claims every connected camera. Quit all apps that may access the camera, such as Photos, Preview, Image Capture or the camera manufacturer's software, then reconnect the camera. If that doesn't help, restart your Mac.
+On **macOS**, a system process called `ptpcamerad` (`PTPCamera` on older versions) may claim the camera before darktable can. Quit all other apps that may access the camera, such as Photos, Preview or the camera manufacturer's software, and reconnect the camera. If that doesn't help, try restarting your Mac.
 
-If the camera is still blocked, run this command in the Terminal and leave it running while you use the camera in darktable. macOS restarts the process whenever it is stopped, so stopping it once is not enough. Press Ctrl+C to end the command.
+If the camera is still blocked, you can try the following workaround, which has [worked for some users](https://discuss.pixls.us/t/how-to-tethering-on-macos-15-x/49673). Run this command in the Terminal and leave it running while you use the camera in darktable. It has to run continuously because macOS restarts the process whenever it is stopped. Press Ctrl+C to end it.
 
 ```
-while true; do killall -9 ptpcamerad 2>/dev/null; sleep 1; done
+    while true; do killall -9 ptpcamerad 2>/dev/null; sleep 1; done
 ```
 
 On **Windows** the situation is a little more complicated. libgphoto2 doesn't work with the default Windows drivers used for connecting them via USB. For tethering to work (in general for libgphoto2 and libusb to work):

@@ -99,12 +99,15 @@ If this keeps happening with newly imported images, check the _initial rating_ i
 
 Both the _white balance_ and the _color calibration_ module are correcting the white balance of your image. Mismatches in their setup can cause warnings to pop up. 
 
-By default, since version 5.8. the two modules work together: you set the white balance in the _white balance_ module, and _color calibration_ uses that setting for a more accurate color adaptation. The warning usually means that _prepare data for color calibration_ is unchecked in the _white balance_ module, or that the edit was made in an older version.
+In the default scene-referred workflow, the two modules work together: you set the white balance in _white balance_, and _color calibration_ uses that setting to perform the final, perceptually accurate color adaptation. The warning appears if _color calibration_ uses a different illuminant while _prepare data for color calibration_ is unchecked in _white balance_. You may see this in edits from older versions, or if you enable _color calibration_ yourself in a workflow that isn't scene-referred.
 
-To fix it, choose one of these options:
+To fix it, choose one of these options. This may change the look of existing edits.
 
-* **Use both modules (recommended):** Check _prepare data for color calibration_ in _white balance_ and set the illuminant in _color calibration_ to _from the white balance module_. Then adjust the white balance in the _white balance_ module.
-* **Use only _white balance_:** Set the adaptation in _color calibration_ to _none (bypass)_, or turn that module off if you don't need its other functions. Leave _prepare data for color calibration_ unchecked.
+* **Use both modules in tandem (recommended):** Check _prepare data for color calibration_ in _white balance_ and set the illuminant in _color calibration_ to _from the white balance module_. Then adjust the white balance in the _white balance_ module. This is the default for new edits using a scene-referred workflow. 
+* **Set white balance in _color calibration_:** Check _prepare data for color calibration_ in _white balance_, then adjust the illuminant in _color calibration_.
+* **Use only _white balance_:** Set the illuminant in _color calibration_ to _same as pipeline (D50)_, or turn that module off if you don't need its other functions. Make sure that _prepare data for color calibration_ is unchecked in _white balance_.
+
+If the warning says that white balance is _not prepared for color calibration's illuminant_, check _prepare data for color calibration_.
 
 See [this blog post](https://www.darktable.org/2026/12/meet-new-wb-workflow/) for how the two modules work together and which approach suits which situation.
 

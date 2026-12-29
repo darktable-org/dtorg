@@ -194,7 +194,6 @@ For example, with the file at `~/.darktable-locale/<lang>/LC_MESSAGES/darktable.
 ### <a name="faq-red-borders"></a>After updating my system I suddenly see red borders and giant buttons everywhere!<a href="#faq-red-borders" class="anchor" title="Link to this FAQ entry">¶</a>
 darktable uses GTK3 to create its GUI. We make heavy use of styling to change the look to what you are used to. Unfortunately there were several incompatible changes in the past with how GTK3 handles that. As a result darktable needs to be compiled for the same version of the library as what it's being used with later. Otherwise you risk GTK3 not supporting the stylesheet darktable uses. When you see those red borders that's exactly what's happening.
 
-* Most of the time this happens when using third-party package repos like Pascal's PPA on Ubuntu. When upgrading the base system the PPA gets disabled while the old darktable package is still installed. Just make sure to re-enable it, point it to the right distro release version and update darktable. That should fix the problem.
 * If you compiled darktable yourself make sure to remove both the installed files as well as your build/ folder before re-compiling.
 * If you use your system's official darktable package you should file a bug report against the distribution and ask them to build a new package.
 

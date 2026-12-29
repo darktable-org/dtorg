@@ -15,7 +15,7 @@ The [user manual](https://docs.darktable.org/usermanual/stable/en/) contains the
 
 The manual is [also available](https://docs.darktable.org/usermanual/development/en/) for the current [development snapshot](https://github.com/darktable-org/darktable/releases/tag/nightly).
 
-The [Lua API](https://docs.darktable.org/lua/stable/) has its own manual. A guide for getting started with scripting is also available in the [main manual](https://docs.darktable.org/usermanual/5.6/en/lua/).
+The [Lua API](https://docs.darktable.org/lua/stable/) has its own manual. A guide for getting started with scripting is also available in the [main manual](https://docs.darktable.org/usermanual/stable/en/lua/).
 
 If you would like to help maintain the user manual, please see [our GitHub repository](https://github.com/darktable-org/dtdocs) or the overview of our [workflow](https://docs.darktable.org/usermanual/development/en/contributing/workflow/). 
 
@@ -45,7 +45,7 @@ If you can't find a solution for your issue in the FAQ or manual (see above), yo
   
 # Previous versions of the manual
 
-Currently the only deployed versions of darktable's manual are for [release 5.6](https://docs.darktable.org/usermanual/5.6/en/) and the [development version](https://docs.darktable.org/usermanual/development/en/).
+The manuals for [release 5.6](https://docs.darktable.org/usermanual/5.6/en/), [release 5.8](https://docs.darktable.org/usermanual/5.6/en/) and the [development version](https://docs.darktable.org/usermanual/development/en/) are available online, as PDF and EPUB.
 
 Older versions of the manual for older releases of darktable are archived in PDF and EPUB format and available on Github:
 

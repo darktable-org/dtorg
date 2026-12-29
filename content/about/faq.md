@@ -66,7 +66,10 @@ Furthermore darktable doesn't reproduce the camera's tone curve, so the image ma
 The default theme has been carefully designed to limit certain optical illusions that affect how brightness, contrast and saturation are perceived. Changing to a darker theme, in particular, can lead to images that are too dark or over-saturated. This is explained in detail in the manual [here](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/darkroom/color-assessment/), [here](https://docs.darktable.org/usermanual/stable/en/preferences-settings/general/) and [here](https://docs.darktable.org/usermanual/stable/en/overview/workflow/process/#edit-in-a-controlled-environment).
 
 ### <a name="faq-rename-files"></a>How do I rename files on my hard disk?<a href="#faq-rename-files" class="anchor" title="Link to this FAQ entry">¶</a>
-Use your file manager (or the command line). Image renaming is not a feature we are developing for darktable. Make sure to first remove the files from darktable's library, then rename them (and the associated XMP sidecar files) and re-import them afterwards.
+
+Image renaming is not a core feature included in darktable. Use your file manager (or the command line) or the the _rename images_ Lua script. It renames the selected images together with their XMP sidecar files and keeps darktable's library up to date. The manual explains [how to enable it](https://docs.darktable.org/usermanual/stable/en/lua/using-lua-scripts/#enabling-scripts), and the available options are described in the [script's documentation](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/contrib/rename_images/).
+
+Don't rename already imported files in your file manager, as darktable will no longer find them. If you want to use another program anyway, remove the images from darktable's library first (_remove_, not _delete_), rename them together with their XMP files, and then import them again.
 
 ### <a name="faq-filemanager"></a>Will you add file manager capabilities in the future?<a href="#faq-filemanager" class="anchor" title="Link to this FAQ entry">¶</a>
 No.

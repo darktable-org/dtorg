@@ -256,7 +256,7 @@ The Windows port of darktable fully supports OpenCL with all the performance ben
 Printing on Windows was introduced in darktable 5.8. Versions prior to 5.8 do not support printing on Windows. 
 
 ### <a name="faq-windows-config"></a>I read in the manual about changing some configuration setting, which supposed to be located in the user config directory. Where is the config file in the Windows version?<a href="#faq-windows-config" class="anchor" title="Link to this FAQ entry">¶</a>
-The configuration file of darktable is located at `%LOCALAPPDATA%\darktable\darktablerc`. If you change it please use a text editor which can handle Unix line endings, like Notepad++ or similar.
+The configuration file of darktable is located at `%LOCALAPPDATA%\darktable\darktablerc`. Close darktable before you edit it, as your changes may otherwise be overwritten. Any text editor will do, including Notepad.
 
 ### <a name="faq-windows-language"></a>I have started darktable and its user interface is Finnish/Italian/Urdu/etc. How can I change the language of the user interface to English?<a href="#faq-windows-language" class="anchor" title="Link to this FAQ entry">¶</a>
 By default darktable uses your operating system's language and if a localization is available in that language it will start using that localization for the user interface. You can override that and switch to an English user interface in multiple ways:

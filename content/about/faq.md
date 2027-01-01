@@ -137,6 +137,43 @@ There is only one way, and that is "darktable". All lower case, in one word, exc
 ### <a name="faq-contact"></a>What's the best way to contact the developers/report bugs?<a href="#faq-contact" class="anchor" title="Link to this FAQ entry">¶</a>
 For issues/bugs, please use [GitHub Issues](https://github.com/darktable-org/darktable/issues). For more general help and discussion there's the [discuss.pixls.us](https://discuss.pixls.us/) forum. For fast discussions and short questions it's best to visit us in one of the IRC or Matrix channels, which are listed on the [contact page](/contact/).
 
+### <a name="faq-log"></a>How do I create a log for a bug report?<a href="#faq-log" class="anchor" title="Link to this FAQ entry">¶</a>
+You can generate a log by starting darktable from a terminal with the appropriate option. `-d common` covers most cases; for performance issues, add `-d perf` as well (`-d common -d perf`). See the manual for all [logging options](https://docs.darktable.org/usermanual/stable/en/special-topics/program-invocation/darktable/) and for [general instructions](https://docs.darktable.org/usermanual/stable/en/special-topics/program-invocation/invocation-per-os/) on running darktable from a terminal. Close darktable before running the command.
+
+To make the log as useful as possible:
+
+* **Keep it short and reproducible.** Find the shortest sequence of actions that reproduces the issue, then start darktable, do only what is needed to trigger the problem, and close it. When providing the log, list the steps one by one, starting from launching darktable, so that others can repeat them.
+* **Describe exactly when the problem occurs**, e.g. "the image turns black as soon as I enable the module *diffuse or sharpen*, about one minute after starting". This helps to match the problem to the corresponding lines in the log.
+
+Note: The log can contain file and folder names, so check it for private information before sharing it publicly.
+
+
+#### Detailed instructions per OS:
+
+**Linux and macOS** 
+
+These commands create a log file named `darktable-log.txt` in your home directory using the `-d common` logging set. Running a command again overwrites the previous log.
+
+* Linux, distribution package or snap: `darktable -d common > ~/darktable-log.txt 2>&1`
+* Linux, Flatpak: `flatpak run org.darktable.Darktable -d common > ~/darktable-log.txt 2>&1`
+* Linux, AppImage: open a terminal in the folder containing the AppImage and run `./Darktable-<version>-x86_64.AppImage -d common > ~/darktable-log.txt 2>&1` (adjust to match your AppImages filename)
+* macOS: `/Applications/darktable.app/Contents/MacOS/darktable -d common > ~/darktable-log.txt 2>&1`
+
+<a name="faq-windows-logs"></a>**Windows:** 
+
+Open the Command Prompt (cmd) and run:
+
+`"%ProgramFiles%\darktable\bin\darktable.exe" -d common`
+
+The log is automatically written to 
+
+`%USERPROFILE%\Documents\Darktable\darktable-log.txt` 
+
+You can paste this path into the address bar of File Explorer to open it directly. 
+
+Each session is appended to this file, so delete or rename the old one first to get a log that only contains the problem in question.
+
+
 ### <a name="faq-multiple-computers"></a>How can I use darktable on multiple computers?<a href="#faq-multiple-computers" class="anchor" title="Link to this FAQ entry">¶</a>
 There is no built-in support for sharing darktable's database and settings across multiple computers. Some possible setups on how to use darktable on multiple computers are available in the [manual](https://docs.darktable.org/usermanual/stable/en/special-topics/multiple-computers/).
 
@@ -274,14 +311,11 @@ By default darktable uses your operating system's language and if a localization
 * You can change the darktable shortcut in the Start Menu and append `--conf ui_last/gui_language=C` to the Target field
 * You can change this setting in the configuration file itself. Open with an editor the configuration file of darktable `%LOCALAPPDATA%\darktable\darktablerc`, find the line `ui_last/gui_language=` and modify it to `ui_last/gui_language=C`. Please use a text editor which can handle Unix line endings, like Notepad++ or similar
 
-### <a name="faq-windows-logs"></a>I read a lot of information in the manual to turn on some debug settings, but I cannot see any debug information. Where can I find those debug logs?<a href="#faq-windows-logs" class="anchor" title="Link to this FAQ entry">¶</a>
-The Windows version by default logs its debug information to: `%USERPROFILE%\Documents\Darktable\darktable-log.txt`
-
 ### <a name="faq-windows-unicode"></a>I export my image with a filename which contains some non-English characters, and it's not working perfectly, what can I do?<a href="#faq-windows-unicode" class="anchor" title="Link to this FAQ entry">¶</a>
 Windows handles path names very differently than Unix-like systems. One of the biggest challenges of porting to Windows was making sure that path and file name handling works both on original Unix-like operating systems and also on Windows. While we have tested the Windows port with various Unicode path and file names, it still can happen that it won't work in all cases, mostly due to external libraries used by darktable. In such cases you can fall back using plain ASCII characters in path and file names, but please also file a [bug report](https://github.com/darktable-org/darktable/issues).
 
 ### <a name="faq-windows-bugs"></a>I was working with darktable and it suddenly just crashed! What should I do?<a href="#faq-windows-bugs" class="anchor" title="Link to this FAQ entry">¶</a>
-Don't panic, sometimes it happens. If you can reproduce the crash, please file a [bug report](https://github.com/darktable-org/darktable/issues), and send the so called "backtrace" file as well. You can find the location of this backtrace file in the folder where the crash dialog indicates. Generating a log of the crash can also aid in discovering the cause. The simplest way is to start Windows Command Prompt (cmd), navigate to `%ProgramFiles%\darktable\bin\` and start darktable via `darktable -d common` or `darktable -d opencl` or `darktable -d perf` or to see all the options `darktable -h`. The log is written to `%USERPROFILE%\Documents\Darktable\darktable-log.txt`.
+Don't panic, sometimes it happens. If you can reproduce the crash, please file a [bug report](https://github.com/darktable-org/darktable/issues), and send the so called "backtrace" file as well. You can find the location of this backtrace file in the folder where the crash dialog indicates. A [log of the crash](#faq-log) can also help to find the cause.
 
 ### <a name="faq-windows-terminal"></a>I have started Darktable and a terminal window appeared alongside the program. How do I get rid of it?<a href="#faq-windows-terminal" class="anchor" title="Link to this FAQ entry">¶</a>
 This is a known problem on versions of Windows too old to support the standards targeted by Darktable. But don't worry: everything will still work fine, and there is a workaround to hide the window: Start the program through a hidden PowerShell terminal. 

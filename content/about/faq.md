@@ -32,9 +32,9 @@ No. Presets (what darktable calls styles) are specific to the program that creat
 
 Only from Lightroom, and only in part. darktable can read ratings, color labels, tags, GPS data and some basic edits from Lightroom's XMP sidecar files. The manual lists [what is supported](https://docs.darktable.org/usermanual/stable/en/overview/sidecar-files/sidecar-import/).
 
-Do not expect darktables starting point to look like the lightroom edit though. The programs are fundamentally different. Treat imported edits as a starting point, or discard the history and start over. 
+Do not expect darktable's starting point to look like the Lightroom edit though. The programs are fundamentally different. Treat imported edits as a starting point, or discard the history and start over. 
 
-We have a [blog post](https://www.darktable.org/2024/12/howto-in-5.0/) to help you figure out how to do the equivalents of Lightroom actions in darktable. Also take a look at this [how to guide](https://www.darktable.org/2025/12/darktable-5.4-beginner-workflow/) and consider our [collection of resources](https://www.darktable.org/resources/). 
+We have [a blog post](https://www.darktable.org/2024/12/howto-in-5.0/) to help you figure out how to do the equivalents of Lightroom actions in darktable. Also take a look at [this how-to guide](https://www.darktable.org/2025/12/darktable-5.4-beginner-workflow/) and consider [our collection of resources](https://www.darktable.org/resources/). 
 
 ### <a name="faq-dcp"></a>Does darktable support DCP camera profiles?<a href="#faq-dcp" class="anchor" title="Link to this FAQ entry">¶</a>
 No, only ICC profiles are supported. And this is unlikely to change, since DCPs are intended for a fundamentally different processing pipeline. If this is important to you, we recommend you try [RawTherapee](https://rawtherapee.com/) or [ART](https://artraweditor.github.io/) instead.
@@ -57,7 +57,7 @@ While some of the default modules can be considered optional in certain situatio
 
 There are two common reasons for this:
 
-* **You used exposure compensation on your camera.** By default, darktable assumes you use the cameras exposure compensation to expose to the right (ETTR) and reverses this with (_compensate camera exposure_) in the exposure module. An image shot at +1 EV is darkened by 1 EV, and an image shot at -1 EV is brightened by 1 EV. If you want to keep the brightness you chose when taking the photo, turn this option off.
+* **You used exposure compensation on your camera.** By default, darktable assumes you use the camera's exposure compensation to expose to the right (ETTR) and reverses this with (_compensate camera exposure_) in the exposure module. An image shot at +1 EV is darkened by 1 EV, and an image shot at -1 EV is brightened by 1 EV. If you want to keep the brightness you chose when taking the photo, turn this option off.
 
 * **Your camera was set to a dynamic range, highlight preservation or HDR mode.** In these modes the camera deliberately underexposes the raw file to protect the highlights and brightens its own JPEG. Since version 5.4, darktable detects many of these modes on Canon, Fujifilm, Nikon, Olympus and Pentax cameras and compensates for them automatically using _highlight preservation mode_ in the exposure module.
 
@@ -66,11 +66,11 @@ Both options are in the [exposure](https://docs.darktable.org/usermanual/stable/
 Furthermore darktable doesn't reproduce the camera's tone curve, so the image may still look different from the JPEG.
 
 ### <a name="faq-grey-interface"></a>Why is the interface so flat and grey?<a href="#faq-grey-interface" class="anchor" title="Link to this FAQ entry">¶</a>
-The default theme has been carefully designed to limit certain optical illusions that affect how brightness, contrast and saturation are perceived. Changing to a darker theme, in particular, can lead to images that are too dark or over-saturated. The manual [explains why](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/darkroom/color-assessment/). You can change the theme in [preferences > general](https://docs.darktable.org/usermanual/stable/en/preferences-settings/general/).
+The default theme has been carefully designed to limit certain optical illusions that affect how brightness, contrast and saturation are perceived. Changing to a darker theme, in particular, can lead to images that are too dark or over-saturated. The manual [explains why](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/darkroom/color-assessment/) and describes how to [edit in a controlled environment](https://docs.darktable.org/usermanual/stable/en/overview/workflow/process/#edit-in-a-controlled-environment). You can change the theme in [preferences > general](https://docs.darktable.org/usermanual/stable/en/preferences-settings/general/).
 
 ### <a name="faq-rename-files"></a>How do I rename files on my hard disk?<a href="#faq-rename-files" class="anchor" title="Link to this FAQ entry">¶</a>
 
-Image renaming is not a core feature included in darktable. Use your file manager (or the command line) or the the _rename images_ Lua script. It renames the selected images together with their XMP sidecar files and keeps darktable's library up to date. The manual explains [how to enable it](https://docs.darktable.org/usermanual/stable/en/lua/using-lua-scripts/#enabling-scripts), and the available options are described in the [script's documentation](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/contrib/rename_images/).
+Image renaming is not a core feature included in darktable. Use your file manager (or the command line) or the _rename images_ Lua script. It renames the selected images together with their XMP sidecar files and keeps darktable's library up to date. The manual explains [how to enable it](https://docs.darktable.org/usermanual/stable/en/lua/using-lua-scripts/#enabling-scripts), and the available options are described in the [script's documentation](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/contrib/rename_images/).
 
 Don't rename already imported files in your file manager, as darktable will no longer find them. If you want to use another program anyway, remove the images from darktable's library first (_remove_, not _delete_), rename them together with their XMP files, and then import them again.
 
@@ -90,16 +90,16 @@ You have to import a single image or a film roll (directory) using the [import m
 
 They are probably hidden by a filter, for example one that only shows certain star ratings.
 
-* **Reset the filters:** Click the reset button of the [collection filters](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/shared/collection-filters/) module. By default, images with any star rating and any color label are shown.
+* **Reset the filters:** Click the reset button of the [collection filters](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/shared/collection-filters/) module, or use the _filter preferences_ button in the [top panel](https://docs.darktable.org/usermanual/stable/en/overview/user-interface/top-panel/). By default, images with any star rating and any color label are shown.
 * **Check the collection:** Make sure the folder you imported is selected in the [collections](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/shared/collections/) module.
 
 If this keeps happening with newly imported images, check the _initial rating_ in the [import](https://docs.darktable.org/usermanual/stable/en/module-reference/utility-modules/lighttable/import/) module. Images imported with a rating outside your current filter are hidden right away.
 
-### <a name="faq-wb-error"></a>Why do I get an error about white balance being applied twice?<a href="#faq-wb-error" class="anchor" title="Link to this FAQ entry">¶</a>
+### <a name="faq-wb-error"></a>Why do I get an error in the White Balance or Color Calibration module?<a href="#faq-wb-error" class="anchor" title="Link to this FAQ entry">¶</a>
 
 Both the _white balance_ and the _color calibration_ module are correcting the white balance of your image. Mismatches in their setup can cause warnings to pop up. 
 
-In the default scene-referred workflow, the two modules work together: you set the white balance in _white balance_, and _color calibration_ uses that setting to perform the final, perceptually accurate color adaptation. The warning appears if _color calibration_ uses a different illuminant while _prepare data for color calibration_ is unchecked in _white balance_. You may see this in edits from older versions, or if you enable _color calibration_ yourself in a workflow that isn't scene-referred.
+In the default scene-referred workflow, the two modules work together: you set the white balance in _white balance_, and _color calibration_ uses that setting to perform the final, perceptually accurate color adaptation. The warning that white balance is applied twice appears if _color calibration_ uses a different illuminant while _prepare data for color calibration_ is unchecked in _white balance_. You may see this in edits from older versions, or if you enable _color calibration_ yourself in a workflow that isn't scene-referred.
 
 To fix it, choose one of these options. This may change the look of existing edits.
 
@@ -318,5 +318,5 @@ darktable is developed for Linux, but it was ported to build on Mac. If you expe
 
 ### <a name="faq-mac-security"></a>macOS says that darktable can't be opened or is damaged<a href="#faq-mac-security" class="anchor" title="Link to this FAQ entry">¶</a>
 
-This doesn't mean that your download is broken. macOS blocks darktable because our builds aren't notarized by Apple. The [install page](https://www.darktable.org/install/#macos) explains how to do allow darktable to run depending on the error messages.
+This doesn't mean that your download is broken. macOS blocks darktable because our builds aren't notarized by Apple. The [install page](https://www.darktable.org/install/#macos) explains how to allow darktable to run, depending on the error message.
 
